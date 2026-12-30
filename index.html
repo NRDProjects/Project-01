@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FurBaby Care</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20112%20112%22%3E%3Crect%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2226%22%20fill%3D%22%23e8735a%22/%3E%3Cpath%20d%3D%22M56%2015l34%2012v27c0%2022-14%2036-34%2044-20-8-34-22-34-44V27z%22%20fill%3D%22%23fff%22/%3E%3Cg%20fill%3D%22%233a4558%22%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%2246%22%20rx%3D%225%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%2039%2046%29%22/%3E%3Cellipse%20cx%3D%2249%22%20cy%3D%2237%22%20rx%3D%225%22%20ry%3D%227%22%20transform%3D%22rotate%28-8%2049%2037%29%22/%3E%3Cellipse%20cx%3D%2263%22%20cy%3D%2237%22%20rx%3D%225%22%20ry%3D%227%22%20transform%3D%22rotate%288%2063%2037%29%22/%3E%3Cellipse%20cx%3D%2273%22%20cy%3D%2246%22%20rx%3D%225%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%2073%2046%29%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2267%22%20r%3D%2217%22/%3E%3C/g%3E%3Cpath%20d%3D%22M52%2057h8v6h6v8h-6v6h-8v-6h-6v-8h6z%22%20fill%3D%22%23fdd35c%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A pet health tracker for furparents. Keep pet profiles, vaccine records, prescriptions, vitamins, medicines, vet visits and weight, tick off today's doses, and add reminders to your phone calendar.">
+<style>
+:root{color-scheme:light;--t1:#fbe6e1;--c1:#a84f3f;--t2:#ddf0ea;--c2:#2f7566;--t3:#e8e2fa;--c3:#5f51a8;--t4:#fdf0cc;--c4:#80611a;--bg:#fbf8f1;--card:#fff;--ink:#3a4558;--mut:#667085;--ac:#3a4558;--on:#fff;--line:#ebe7df;--warn:#a84f3f;--sel:#e4f0fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 14px 90px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:22px 0 8px}
+.mut{color:var(--mut);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.row{display:flex;gap:10px;align-items:center}.row>.g{flex:1;min-width:0;overflow-wrap:anywhere}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px}
+button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}.warn{color:var(--warn);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0}.chips button{white-space:nowrap}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line)}nav button{flex:1;border:0;border-radius:0;min-height:56px}nav .on,.chips .on{color:var(--ac);font-weight:700;border-color:var(--ac)}
+label{display:block;font-size:14px;margin:10px 0 0}input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+dialog{width:min(460px,94vw);max-height:90vh;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:16px}
+body{font-family:Nunito,system-ui,sans-serif}h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.card{border:0;border-radius:20px;box-shadow:0 4px 14px #17302a12;padding:14px}button{border-radius:14px}
+.hero{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--t2),var(--t4));border-radius:22px;padding:22px 18px}.hero h1{font-size:28px}.hero b{font-size:56px}
+.quick,.grid{display:grid;gap:10px;margin:14px 0}.quick{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick button{border:0;padding:10px 2px;font-size:13px;font-weight:700;box-shadow:0 4px 14px #17302a12}.quick span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:0 auto 6px}svg:not(.leaflet-zoom-animated):not(.leaflet-attribution-flag){width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat{border-radius:18px;padding:12px;overflow-wrap:anywhere}.stat b{display:block;font-size:26px}
+nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom))}nav button{font-size:12px;padding:6px 0}nav svg{display:block;margin:auto}nav .on{background:var(--t2)}
+#toast{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));max-width:500px;margin:auto;background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:12px;box-shadow:0 8px 24px #0004;z-index:5}[hidden]{display:none!important}
+.hero{position:relative;background:linear-gradient(160deg,#b3d4f5,#ebf4fd);min-height:150px;align-items:flex-end;overflow:hidden}.hero>div{position:relative;z-index:1}.hero b{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;right:30px;top:14px;width:64px;height:64px;border-radius:50%;background:#f7e3a6;box-shadow:0 0 0 14px #f7e3a655}.hero::after{content:"";position:absolute;right:8px;bottom:12px;width:116px;height:40px;border-radius:30px;background:#fff9;box-shadow:-4px -8px 0 -4px #fff9}
+.top{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:10px}.top .g{flex:1;font-family:Fredoka,sans-serif;font-size:20px}.top button{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;box-shadow:0 4px 14px #3a455818}.top .on{background:var(--sel)}
+.top i{position:absolute;top:-3px;right:-3px;background:#b0432f;color:#fff;border-radius:12px;min-width:20px;font:700 12px/20px system-ui}
+.av{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;font-size:30px;background:var(--t4)}.pet{cursor:pointer;width:100%;text-align:left}.pet.on{outline:2px solid #8ab8e8}
+nav{box-shadow:0 -4px 14px #3a455810;border:0}nav button{color:var(--mut)}nav .on{background:var(--sel);color:var(--ink);border-radius:16px}
+nav #fab{flex:0 0 64px;width:64px;height:64px;margin:-30px 6px 0;border-radius:50%;background:var(--ac);color:#fff;border:5px solid var(--bg);padding:0}#fab svg{width:30px;height:30px}
+.av img,.hero b img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.av{flex:none;overflow:hidden}.hero b img{display:block;width:96px;height:96px;border-radius:50%;border:4px solid #fff}
+.box{border:1px dashed var(--line);border-radius:14px;padding:10px;margin-top:12px}.pick{display:inline-block;border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:6px 6px 0 0;cursor:pointer}.pick input{position:absolute;width:1px;height:1px;opacity:0}
+#crop{display:block;width:240px;height:240px;margin:10px auto;border-radius:50%;background:var(--bg);touch-action:none;cursor:move}
+.file{margin:6px 6px 0 0;max-width:100%;overflow-wrap:anywhere;font-size:14px}#viewer img,#viewer canvas{width:100%;height:auto;border-radius:8px}
+.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin:0;min-width:0;overflow-wrap:anywhere}.tile .av{width:84px;height:84px;border-radius:50%;font-size:44px}.tag{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.attn{background:var(--card);border-radius:20px;overflow:hidden;margin:14px 0;box-shadow:0 4px 14px #3a455814}.attn>.row:first-child{background:var(--t1);padding:10px 14px}.attn h2{margin:0;color:var(--c1);font-size:17px}
+.count{background:var(--c1);color:#fff;border-radius:20px;min-width:26px;text-align:center;font-weight:700;font-size:13px;line-height:26px}
+.alert{padding:10px 14px}.alert+.alert{border-top:1px solid var(--line)}.ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.alert button{border-radius:20px;padding:5px 14px;min-height:36px;font-size:14px;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line)}.all{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;font-weight:700;color:var(--c1)}
+.tile{cursor:pointer}.need{width:100%;border:0;background:var(--t1);color:var(--c1);border-radius:20px;padding:6px 4px;min-height:36px;font-size:12px;font-weight:700}
+#gate{position:fixed;inset:0;z-index:20;overflow-y:auto;background:linear-gradient(170deg,#b3d4f5,#ebf4fd 45%,var(--bg) 70%);display:flex;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+#gate>div{margin:auto;width:100%;max-width:360px;text-align:center}#gate h1{font-size:34px;margin:8px 0 2px}
+#gate svg.logo{width:112px;height:112px;fill:initial;stroke:none;filter:drop-shadow(0 8px 16px #3a455833)}.paws{font-size:24px;letter-spacing:14px;margin-top:22px;animation:step 1.2s ease-in-out infinite}@keyframes step{50%{opacity:.25}}
+.sso{display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:12px;border-radius:24px;padding:0 12px;line-height:20px}
+.sso.apple{background:#000;color:#fff;border:1px solid #000;font:500 14px/20px Roboto,Arial,sans-serif}
+.sso.google{background:#fff;color:#1f1f1f;border:1px solid #747775;font:500 14px/20px Roboto,Arial,sans-serif}
+.link{border:0;background:none;text-decoration:underline;font-weight:700}
+.sso img{flex:none;margin-right:10px}
+.sso.apple{border:0}.sso.apple img{height:48px;width:auto;margin:0}
+.sso span{width:128px;text-align:left;white-space:nowrap}
+.sso.apple img{margin:0 3.1px 0 -6.9px}
+.stat.go{border:0;text-align:left;min-height:0;cursor:pointer}
+.sec{scroll-margin:12px;border:2px solid transparent;border-radius:22px;margin:10px -8px 0;padding:6px 6px 8px;outline:0}.sec.focus{border-color:#8ab8e8;background:var(--sel)}
+.profile{text-align:center;background:var(--card);border-radius:24px;padding:0 14px 14px;margin-top:4px;box-shadow:0 4px 14px #3a455814;overflow:hidden}.profile::before{content:"🐾 🐾 🐾";display:block;height:74px;margin:0 -14px;padding-top:14px;letter-spacing:18px;font-size:20px;background:linear-gradient(160deg,#b3d4f5,#ebf4fd)}
+.profile .av{width:96px;height:96px;border-radius:50%;border:5px solid var(--card);margin:-46px auto 0;font-size:52px;position:relative}.profile h1{margin:6px 0}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}.facts span{background:var(--sel);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
+.allergy{background:var(--t1);color:var(--c1);border-radius:14px;padding:8px;margin:8px 0;font-weight:700;font-size:14px;overflow-wrap:anywhere}.profile .edit{margin-top:10px;border-radius:30px;font-weight:700;padding:6px 20px}
+.sechead h2{margin:0;font-size:17px}.sechead small{background:var(--line);border-radius:20px;padding:1px 8px;font-size:12px}.add{border:0;border-radius:30px;background:var(--ink);color:#fff;font-size:13px;font-weight:700}
+.rec{border-left:5px solid;overflow-wrap:anywhere;cursor:pointer}.top-row{align-items:flex-start}.badge{flex:none;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;max-width:45%}.small{font-size:12px;font-weight:700}
+.none{width:100%;margin-top:8px;border:2px dashed #cfd8e3;background:transparent;color:var(--mut);padding:14px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.tally div{border-radius:18px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700}.tally b{display:block;font-size:26px}
+.when{font-size:14px;margin:18px 0 4px}.line{position:relative}.line::before{content:"";position:absolute;left:20px;top:10px;bottom:10px;border-left:2px dashed #cfd8e3}.event{display:flex;gap:10px;align-items:center;position:relative}.event .card{flex:1;min-width:0;margin:6px 0;overflow-wrap:anywhere}
+.empty{text-align:center;padding:30px 16px}.empty b{display:block;font-size:48px}.empty strong{display:block}
+.wide{display:block;width:100%;text-align:left;margin:6px 0}dialog h3{font-size:15px;margin:14px 0 2px}dialog h3+p{margin:0 0 8px}.link{min-height:32px;padding:2px}
+button.card{width:100%;text-align:left}button.card.row .g{flex:1}button.tile{text-align:center}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.acts button{font-size:13px;font-weight:700;background:var(--t2);border:0;padding:8px 4px}.acts .sos{background:var(--t1);color:var(--c1)}
+.chart{width:100%;height:auto;margin:8px 0;stroke-width:3}.chart polyline{stroke:var(--c2);fill:none}.chart .area{fill:var(--t2);stroke:none}.chart circle{fill:var(--c2);stroke:none}.chart text{fill:var(--ink);stroke:none;font-size:11px;font-weight:700;text-anchor:middle}
+.sline{margin:4px 0;overflow-wrap:anywhere}.sos-head{display:flex;gap:12px;align-items:center;background:var(--t1);color:var(--c1);border-radius:18px;padding:12px}.sos-head .av{width:72px;height:72px;font-size:40px;border-radius:50%}
+.sos-row{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.call{background:var(--c1);color:#fff;border-radius:14px;padding:9px 16px;text-decoration:none;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--line);border-radius:30px;padding:5px;margin:14px 0 4px}.seg button{border:0;border-radius:30px;background:transparent;font-weight:700;font-size:14px;padding:6px}.seg .on{background:var(--card);box-shadow:0 2px 8px #3a455820}
+.done{flex:none;border-radius:30px;background:var(--t2);color:var(--c2);border:0;font-weight:700;font-size:13px}.big{display:block;font-size:28px;margin-bottom:6px}.bar{height:8px;border-radius:8px;background:var(--line);margin:2px 0 8px}.bar i{display:block;height:100%;border-radius:8px;background:#e0b64a}
+#map{height:260px;border-radius:20px;margin-top:10px;position:relative;z-index:0;background:var(--line);color:var(--ink)}.num{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px system-ui;border:2px solid #fff}
+.place{overflow-wrap:anywhere}.place .acts a{background:var(--sel);border-radius:14px;padding:9px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.bite-head{background:linear-gradient(135deg,var(--t1),var(--t4));border-radius:22px;padding:16px;margin:12px 0}.bite-head b{display:block;font:600 21px Fredoka,Nunito,sans-serif;color:var(--c1)}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;gap:10px;position:relative}.steps li>.ic{margin-top:18px;position:relative;z-index:1}.steps li:not(:last-child)::before{content:"";position:absolute;left:19px;top:58px;bottom:-22px;border-left:2px dashed #cfd8e3}.steps .card{flex:1;min-width:0;margin:6px 0}
+#wash{width:100%;margin-top:8px;background:var(--t2);color:var(--c2);border:0;border-radius:30px;font-weight:700;font-variant-numeric:tabular-nums}.urgent{background:var(--c1);color:#fff;border-radius:18px;padding:12px 14px;font-weight:700;margin:8px 0 14px}
+.sample{margin:12px 0;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #3a455814}#view svg.fake{display:block;width:100%;height:auto;stroke:none}.sample figcaption{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:10px;font-size:13px;font-weight:700}.sample i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.sample p{text-align:center;margin:0;padding:0 12px 10px}
+.tile.prow{flex-direction:row;text-align:left;gap:10px;margin:8px 0}.tile.prow .av{width:52px;height:52px;font-size:28px}.prow .tag{flex:none}.prow .need{flex:none;width:auto;padding:6px 10px}.showall{width:100%;margin-top:10px;border-radius:30px;font-weight:700}
+.hero.tip{flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}.hero.tip::after{display:none}.hero.tip::before{width:44px;height:44px;right:24px}
+.tip .pill{background:#fff;border-radius:30px;padding:5px 12px;font-size:13px;font-weight:700}.tip p{margin:0;font-size:20px;line-height:1.4;font-weight:600}
+.tip .for{display:flex;align-items:center;gap:8px;background:#fffb;border-radius:30px;padding:6px 14px 6px 8px;font-size:14px}.tip .for span:first-child{font-size:22px}.tip b{font-size:14px}.tip .small{font-size:12px}
+.buddy{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;overflow:hidden;border:0;border-radius:26px;padding:16px 14px 42px;background:var(--pet);color:inherit}
+.buddy .face{flex:none;border-radius:50%;padding:5px;background:#fff;box-shadow:0 0 0 6px #fff5;animation:wiggle 3.5s ease-in-out infinite}.buddy .av{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;font-size:46px}
+.buddy .bubble{position:relative;display:flex;flex-direction:column;flex:1;min-width:0;background:#fff;border-radius:20px;padding:10px 14px;font-size:13px;overflow-wrap:anywhere}.buddy .bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:#fff}
+.buddy .hi{font-weight:700;color:var(--pet)}.buddy .bubble b{font-size:22px;line-height:1.25}
+.buddy .swap{position:absolute;right:12px;bottom:10px;background:#fff;border-radius:30px;padding:4px 12px;font-size:12px;font-weight:700}
+.buddy i{position:absolute;font-style:normal;font-size:26px;filter:brightness(0) invert(1);opacity:.35;left:16px;bottom:6px;transform:rotate(-20deg)}.buddy i:last-child{left:52px;bottom:14px;font-size:18px;transform:rotate(15deg)}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}@media(prefers-reduced-motion:reduce){.buddy .face{animation:none}}
+.addshot{display:flex;gap:10px;margin-top:12px}.addshot label{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:2px dashed #3a455833;border-radius:18px;padding:14px;font-weight:700;font-size:14px;cursor:pointer;position:relative}.addshot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.shot{padding:0;border:0;background:var(--sel);border-radius:22px;overflow:hidden;aspect-ratio:3/4;display:block;width:100%;position:relative}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.month{text-align:center}.month span{display:block;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.shot b{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;border-radius:20px;padding:2px 9px;font-size:12px}.shot.later{display:grid;place-items:center;background:var(--sel);color:#3a455840}.shot.later.future{opacity:.5}
+.month .shot.sample{display:grid;place-items:center}.month .shot.sample span{font-size:44px;margin:0;letter-spacing:0}.shot.sample em{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#fffc;border-radius:20px;padding:2px 9px;font-style:normal;font-size:11px;font-weight:700}
+.s0{background:linear-gradient(#cfe4fa,#f4f7fb)}.s1{background:linear-gradient(#bfe3d0,#eef8f2)}.s2{background:linear-gradient(#fde7ae,#fff6dc)}.s3{background:linear-gradient(#f8cfc4,#fdeee9)}.s4{background:linear-gradient(#ddd3f7,#f2eefd)}.s5{background:linear-gradient(#a9d3ea,#e6f3fa)}
+#view svg.pawfill{fill:currentColor;stroke:none;width:30px;height:30px}
+.years{display:flex;gap:10px;justify-content:space-between;overflow-x:auto;margin:4px 0 16px;padding:4px 0}.yr{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;font-size:13px;font-weight:700;min-width:58px}.yr i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 4px 12px #3a45581f}.yr.on{color:#2f6fb3}.yr.on i{background:#5b8fd6;color:#fff}
+.buddy.mini{padding:10px 12px;margin-bottom:10px}.buddy.mini .av{width:48px;height:48px;font-size:28px}.buddy.mini .bubble{padding:6px 12px}.buddy.mini .bubble b{font-size:16px}.buddy.mini i{display:none}.buddy.mini .swap{position:static;flex:none;font-size:0;padding:8px 10px}.buddy.mini .swap::before{content:"⇄";font-size:16px}
+.addshot label{flex-direction:row!important;justify-content:center;padding:10px!important;border-radius:30px!important}
+.event .shot{width:96px;margin-top:8px}
+.pend{margin-bottom:14px}#dlg img.full{width:100%;max-height:50vh;object-fit:contain;border-radius:12px}
+.pethead{display:flex;align-items:center;gap:8px}.pethead span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e8735a}.pethead span svg{color:#fff;stroke:#fff}
+.card.list{padding:2px 12px;margin:6px 0}.list>*+*{border-top:1px solid var(--line)}
+.item summary,.fold summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer}.item summary{min-height:56px}.item summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
+.item summary>i{flex:none;width:8px;height:8px;border-radius:50%}.item .g,.hrow .g{display:flex;flex-direction:column;min-width:0}.item .g b,.hrow .g b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .g>span,.hrow .g>span{font-size:13px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item em{font-style:normal}.item em.warn{color:#a8412c;font-weight:700}
+.item .more{padding:0 0 10px 18px;font-size:14px;overflow-wrap:anywhere}.editrec{margin-top:6px;border-radius:30px;padding:4px 14px;font-size:13px;min-height:36px}.list .all{width:100%;border:0;border-top:1px solid var(--line);background:none;min-height:44px}
+.fold{padding:10px 14px;margin:6px 0}.fold summary{min-height:28px}.fold summary::after{content:"›";font-size:20px}.fold[open] summary::after{transform:rotate(90deg)}.fold .card{box-shadow:none;padding:0;margin:8px 0 0}
+.hrow{display:flex;align-items:center;gap:10px;padding:9px 0}.hrow .ic{flex:none;width:34px;height:34px}.hrow .ic svg{width:18px;height:18px}.hrow .shot{flex:none;width:44px;height:44px;aspect-ratio:1;border-radius:10px}
+h3.when{margin:14px 0 4px;font-size:13px}.sec{margin-top:6px}
+.tally{margin:8px 0}.tally div{padding:6px 4px}.tally b{font-size:20px}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700&family=Roboto:wght@500&display=swap"></head><body><div id="gate"><div><svg class="logo" viewBox="0 0 112 112" aria-hidden="true"><rect width="112" height="112" rx="26" fill="#e8735a"/><path d="M56 15l34 12v27c0 22-14 36-34 44-20-8-34-22-34-44V27z" fill="#fff"/><g fill="#3a4558"><ellipse cx="39" cy="46" rx="5" ry="6.5" transform="rotate(-25 39 46)"/><ellipse cx="49" cy="37" rx="5" ry="7" transform="rotate(-8 49 37)"/><ellipse cx="63" cy="37" rx="5" ry="7" transform="rotate(8 63 37)"/><ellipse cx="73" cy="46" rx="5" ry="6.5" transform="rotate(25 73 46)"/><circle cx="56" cy="67" r="17"/></g><path d="M52 57h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#fdd35c"/></svg><h1>FurBaby Care</h1><p>Happy, healthy furbabies</p><div class="paws">🐾🐾🐾</div></div></div>
+<main><div class="top" id="top"></div><div id="view"></div><p class="mut" id="sync">Loading your records…</p></main>
+<div id="toast" role="alert" hidden></div><nav id="nav"></nav><dialog id="dlg"></dialog><dialog id="viewer"></dialog>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T12:00'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nice=s=>s?day(s).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'';
+const opened=new Set;let backTo=null,pets=[],tab='list',cur=null,col=null,dl=null,assets=null,ready=false;
+const KEY='furbaby';
+function local(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+async function save(p){if(!col){try{localStorage.setItem(KEY,JSON.stringify(pets))}catch(e){fail()}render();return}render();try{await col.doc(p.id).set(JSON.parse(JSON.stringify(p)))}catch(e){fail()}}
+async function drop(p){pets=pets.filter(x=>x!==p);cur=null;if(col){try{await col.doc(p.id).delete()}catch(e){fail()}render()}else save()}
+function fail(){$('#sync').innerHTML='<span class="warn">Could not save. Please back up your records from the Backup tab.</span>'}
+
+const F={
+pet:[['name','Name','text',1],['species','Type',['Dog','Cat','Rabbit','Bird','Other']],['breed','Breed'],['birth','Birthday','date'],['allergy','Allergies or conditions'],['vet','Vet clinic name and address'],['phone','Vet phone number','tel'],['chip','Microchip number'],['owner','Your name and phone (emergency contact)']],
+vax:[['name','Vaccine (e.g. Anti-rabies, 5-in-1, 4-in-1)','text',1],['date','Date given','date'],['due','Next due (as your vet advised)','date'],['note','Vet, batch or notes']],
+med:[['name','Name','text',1],['kind','Kind',['Prescription','Medicine','Vitamin','Deworming','Tick and flea']],['dose','Dose (copy from the label or Rx)'],['freq','How often',['Daily','Weekly','Monthly','Every 3 months']],['times','Time(s), comma separated, 24h','text',1,'08:00'],['start','Start date','date',1],['end','End date (blank = ongoing)','date'],['note','Prescribing vet or notes','area']],
+visit:[['date','Date','date',1],['reason','Reason or findings (optional for a weight log)','area'],['weight','Weight (kg)','number'],['note','Vet or clinic']],
+care:[['kind','Care task',['Bath','Nail trim','Ear cleaning','Toothbrushing','Haircut or grooming','Brushing','Other']],['name','Custom name (optional)'],['every','Repeat every how many days','number',1,'30'],['last','Last done','date'],['note','Notes','area']],
+supply:[['name','Item (e.g. dog food, vitamins)','text',1],['type','Type',['Food','Medicine','Vitamin','Other']],['left','Amount you have now','number',1],['unit','Unit (kg, ml, tablets)','text',1],['perDay','Used per day, in the same unit','number',1],['warn','Warn me when days left reach','number',1,'7']],
+expense:[['date','Date','date',1],['cat','Category',['Vet','Food','Grooming','Medicine','Supplies','Other']],['amount','Amount (₱)','number',1],['note','What it was for','area']]};
+const LAB={pet:'pet',vax:'vaccine',med:'prescription or supplement',visit:'vet visit',care:'care routine',supply:'supply',expense:'expense'};
+
+const src=x=>x.data||'/_blob/'+encodeURIComponent(x.id);
+const loadImg=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('image')),'image/jpeg',.85));
+async function fileImg(file){const u=URL.createObjectURL(file);try{return await loadImg(u)}finally{URL.revokeObjectURL(u)}}
+async function store(blob,name){const type=blob.type;
+if(col){if(!assets)throw Error('Uploads are not available in this view.');const r=await assets.upload(blob,{type});return{id:r.id,name,type}}
+const data=await new Promise(ok=>{const r=new FileReader;r.onload=()=>ok(r.result);r.readAsDataURL(blob)});
+if(data.length>1500000)throw Error('That file is too large to keep on this device.');return{id:uid(),name,type,data}}
+async function prepare(file){if(file.type=='application/pdf'||/\.pdf$/i.test(file.name))return{blob:new Blob([file],{type:'application/pdf'}),name:file.name};
+const i=await fileImg(file),k=Math.min(1,1800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;
+const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return{blob:await toBlob(c),name:file.name||'photo.jpg'}}
+async function forget(list){for(const x of list)if(x&&assets&&!x.data){try{await assets.delete(x.id)}catch(e){}}}
+const filesOf=p=>[p.photo,...(p.gallery||[]),...['vax','med','visit','care','supply','expense'].flatMap(k=>(p[k]||[]).flatMap(i=>i.files||[]))].filter(Boolean);
+const chipsFor=i=>(i.files||[]).map(x=>'<button type="button" class="file" data-view="'+esc(x.id)+'">'+(x.type=='application/pdf'?'📄 ':'🖼️ ')+esc(x.name)+'</button>').join('');
+
+async function view(x){const v=$('#viewer');v.innerHTML='<h2 style="margin-top:0;overflow-wrap:anywhere">'+esc(x.name)+'</h2><div id="doc"><p class="mut">Loading…</p></div><div class="row" style="margin-top:10px"><button id="vc">Close</button><button id="vs">Save a copy</button></div><p class="mut" id="vm"></p>';v.showModal();
+$('#vc').onclick=()=>v.close();const box=$('#doc');let blob;
+$('#vs').onclick=async()=>{try{if(dl)await dl.save({filename:x.name.replace(/\.(?!pdf$)\w+$/i,'.jpg'),data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=x.name;a.click()}}catch(e){$('#vm').textContent='Could not save a copy.'}};
+try{const r=await fetch(src(x));if(!r.ok)throw 0;blob=await r.blob();
+if(x.type=='application/pdf'){const pdf=await pdfjsLib.getDocument({data:await blob.arrayBuffer(),isEvalSupported:false}).promise;box.textContent='';
+for(let n=1;n<=Math.min(pdf.numPages,20);n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;box.append(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+if(pdf.numPages>20)box.append('First 20 pages shown. Save a copy to see the rest.')}
+else{const i=new Image;i.alt=x.name;i.src=src(x);box.textContent='';box.append(i)}}catch(e){box.textContent='Could not open this file.'}}
+
+function photoEditor(current){const st={img:null,zoom:1,turn:0,light:100,x:0,y:0,dirty:false,removed:false};
+const c=$('#crop'),g=c.getContext('2d'),S=c.width;
+function draw(){g.clearRect(0,0,S,S);if(!st.img)return;const i=st.img,w=st.turn%2?i.height:i.width,h=st.turn%2?i.width:i.height,k=S/Math.min(w,h)*st.zoom;
+const mx=(w*k-S)/2,my=(h*k-S)/2;st.x=Math.max(-mx,Math.min(mx,st.x));st.y=Math.max(-my,Math.min(my,st.y));
+g.save();g.translate(S/2+st.x,S/2+st.y);g.rotate(st.turn*Math.PI/2);g.drawImage(i,-i.width*k/2,-i.height*k/2,i.width*k,i.height*k);g.restore();
+if(st.light!=100){g.save();g.globalCompositeOperation=st.light>100?'screen':'multiply';const v=Math.round(st.light>100?(st.light-100)*2.55:st.light*2.55);g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(0,0,S,S);g.restore()}}
+function show(i){st.img=i;st.removed=false;$('#tools').hidden=!i;c.hidden=!i;draw()}
+for(const el of document.querySelectorAll('[data-photo]'))el.onchange=async()=>{const file=el.files[0];if(!file)return;try{Object.assign(st,{zoom:1,turn:0,light:100,x:0,y:0,dirty:true});$('#zoom').value=1;$('#light').value=100;show(await fileImg(file))}catch(e){$('#err').textContent='Could not read that photo.'}el.value=''};
+$('#zoom').oninput=e=>{st.zoom=+e.target.value;st.dirty=true;draw()};$('#light').oninput=e=>{st.light=+e.target.value;st.dirty=true;draw()};
+$('#turn').onclick=()=>{st.turn=(st.turn+1)%4;st.dirty=true;draw()};$('#nophoto').onclick=()=>{st.removed=true;st.dirty=false;st.img=null;$('#tools').hidden=c.hidden=true};
+let last=null;c.onpointerdown=e=>{last=e;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>last=null;
+c.onpointermove=e=>{if(!last)return;const k=S/c.clientWidth;st.x+=(e.clientX-last.clientX)*k;st.y+=(e.clientY-last.clientY)*k;last=e;st.dirty=true;draw()};
+show(null);if(current)loadImg(src(current)).then(i=>{if(!st.img&&!st.removed)show(i)}).catch(()=>{});
+return{removed:()=>st.removed,blob:()=>st.dirty&&st.img?toBlob(c):null}}
+
+function form(type,pet,item,preset){const d=$('#dlg'),v=type=='supply'&&item?{...item,left:remaining(item)}:item||preset||{};
+d.innerHTML='<form><h2 style="margin-top:0">'+(item?'Edit ':'Add ')+LAB[type]+'</h2>'+F[type].map(([k,l,t='text',req,def])=>{const val=esc(v[k]??(k=='start'||k=='date'&&(type=='visit'||type=='expense')?iso(new Date):def||''));
+const a='name="'+k+'"'+(req?' required':'')+(k=='every'?' min="1"':'');
+return '<label>'+l+(Array.isArray(t)?'<select '+a+'>'+t.map(o=>'<option'+(o==v[k]?' selected':'')+'>'+o+'</option>').join('')+'</select>':t=='area'?'<textarea '+a+'>'+val+'</textarea>':'<input '+a+' type="'+t+'" value="'+val+'"'+(t=='number'?' step="0.01" min="0"':'')+(k=='times'?' pattern="\\s*([01]?\\d|2[0-3]):[0-5]\\d(\\s*,\\s*([01]?\\d|2[0-3]):[0-5]\\d)*\\s*"':'')+'>')+'</label>'}).join('')+
+(type=='pet'?'<div class="box"><b>Photo</b><br><label class="pick">📷 Take photo<input type="file" accept="image/*" capture="environment" data-photo></label><label class="pick">🖼️ Gallery<input type="file" accept="image/*" data-photo></label><canvas id="crop" width="480" height="480" hidden></canvas><div id="tools" hidden><p class="mut">Drag the photo to move it.</p><label>Zoom<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label><label>Brightness<input type="range" id="light" min="60" max="140" value="100"></label><button type="button" id="turn">⟳ Rotate</button> <button type="button" id="nophoto">Remove photo</button></div></div>'
+:'<div class="box"><b>Attachments</b><div class="mut">Prescriptions, vaccine cards, lab results, receipts or notes (image or PDF)</div><label class="pick">📷 Take photo<input type="file" accept="image/*" capture="environment" data-att></label><label class="pick">📎 Add files<input type="file" accept="image/*,application/pdf" multiple data-att></label><div id="atts"></div></div>')+
+'<p class="warn" id="err" role="alert"></p><div class="row" style="margin-top:14px"><button class="p">Save</button><button type="button" id="x">Cancel</button><span class="g"></span>'+(item?'<button type="button" id="del" class="warn">Delete</button>':'')+'</div></form>';
+d.showModal();$('#x').onclick=()=>d.close();
+let kept=[...(item&&item.files||[])],added=[],editor=null;
+if(type=='pet')editor=photoEditor(item&&item.photo);else{const list=()=>{$('#atts').innerHTML=[...kept,...added].map((x,n)=>'<div class="row"><span class="g">'+esc(x.name)+'</span><button type="button" data-rm="'+n+'" aria-label="Remove file">✕</button></div>').join('')};list();
+$('#atts').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const n=+b.dataset.rm;n<kept.length?kept.splice(n,1):added.splice(n-kept.length,1);list()};
+for(const el of d.querySelectorAll('[data-att]'))el.onchange=()=>{added.push(...el.files);el.value='';list()}}
+if(item)$('#del').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}d.close();const p=pets.find(q=>q.id==pet.id);if(!p)return;if(type=='pet'){const gone=filesOf(p);drop(p).then(()=>forget(gone))}else{const old=p[type].find(q=>q.id==item.id);p[type]=p[type].filter(q=>q!==old);save(p).then(()=>forget(old&&old.files||[]))}};
+d.querySelector('form').onsubmit=async e=>{e.preventDefault();const fm=e.target,o=Object.fromEntries([...new FormData(fm)].filter(([k])=>F[type].some(f=>f[0]==k)));
+if(o.times)o.times=o.times.split(',').map(s=>s.trim().padStart(5,'0')).sort().join(', ');
+const btn=fm.querySelector('.p'),cancel=$('#x');btn.disabled=cancel.disabled=true;btn.textContent='Saving…';$('#err').textContent='';d.oncancel=ev=>ev.preventDefault();
+const fresh=[];let gone=[];
+try{if(editor){const blob=await editor.blob();if(blob){const up=await store(blob,'photo.jpg');fresh.push(up);o.photo=up;if(item&&item.photo)gone.push(item.photo)}else if(editor.removed()&&item&&item.photo){o.photo=null;gone.push(item.photo)}}
+else{for(const file of added){const q=await prepare(file);fresh.push(await store(q.blob,q.name))}
+o.files=[...kept,...fresh];if(type=='supply')o.asof=iso(new Date);gone=(item&&item.files||[]).filter(x=>!kept.includes(x))}}
+catch(err){forget(fresh);btn.disabled=cancel.disabled=false;btn.textContent='Save';d.oncancel=null;$('#err').textContent='Not saved. '+(err&&err.message||'The file could not be uploaded.');return}
+d.oncancel=null;d.close();let p=pet&&pets.find(q=>q.id==pet.id);
+if(type=='pet'){if(item){if(!p)return;Object.assign(p,o)}else{p={id:uid(),...o,vax:[],med:[],visit:[],done:{}};pets.push(p);cur=p.id;tab='list'}}
+else{if(!p)return;const old=item&&p[type].find(q=>q.id==item.id);old?Object.assign(old,o):(p[type]||=[]).push({id:uid(),...o})}
+await save(p);forget(gone)}}
+
+function dueOn(m,s){if(s<m.start||m.end&&s>m.end)return false;const a=day(m.start),b=day(s),n=Math.round((b-a)/864e5);
+if(m.freq=='Daily')return true;if(m.freq=='Weekly')return n%7==0;
+const mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(),last=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
+return b.getDate()==Math.min(a.getDate(),last)&&mo%(m.freq=='Monthly'?1:3)==0}
+const card=(h,attr='')=>'<div class="card"'+attr+'>'+h+'</div>';
+
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const I={clock:'',home:svg('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'),cal:svg('<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>'),heart:svg('<path d="M12 20s-8-4.6-8-10.5C4 5 9.500 3.500 12 7c2.500-3.500 8-2 8 2.500C20 15.400 12 20 12 20zM12 9v6M9 12h6"/>'),
+paw:svg('<circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4-5 7s3 1 5 1 4 2 5-1-2-7-5-7z"/>'),gear:svg('<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.500"/><circle cx="15" cy="17" r="2.500"/>'),
+syringe:svg('<path d="M14 4l6 6M17 7l-9 9H5v-3l9-9M5 19l2-2M10 9l3 3"/>'),pill:svg('<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/>'),drop:svg('<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>'),vet:svg('<path d="M6 3v6a5 5 0 0010 0V3M11 14v2a4 4 0 008 0v-2"/><circle cx="19" cy="12" r="2"/>')};
+I.worm=svg('<path d="M3 16c2-5 5-5 7-2s5 3 6-1 2-5 4-5"/><circle cx="20" cy="8" r="1.5"/>');
+I.bug=svg('<ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M9 8L7 4M15 8l2-4M7 11l-4-1M17 11l4-1M7 16l-4 2M17 16l4 2"/>');
+I.box=svg('<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>');
+I.wallet=svg('<path d="M4 7h15v12H4zM4 7l12-3v3M15 13h4"/>');
+I.bottle=svg('<path d="M10 3h4v4l3 3v11H7V10l3-3zM9.500 15h5M12 12.500v5"/>');
+I.eye=svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+I.photo=svg('<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3.5"/>');
+I.clock=svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>');
+const me=()=>{if(!pets.some(p=>p.id==cur))cur=pets[0]?.id;return pets.find(p=>p.id==cur)};
+const face=p=>p.photo?'<img alt="" src="'+esc(src(p.photo))+'">':({Cat:'🐱',Dog:'🐶',Bird:'🐦',Rabbit:'🐰'})[p.species]||'🐾';
+const who=p=>'<button class="card row" data-tab="list"><span class="av">'+face(p)+'</span><span class="g">Showing <b>'+esc(p.name)+'</b></span><span class="mut">Change ›</span></button>';
+// pets that need attention come first, most items on top
+const ranked=L=>{const n=p=>L.filter(a=>a.p===p).length;return[...pets].sort((a,b)=>n(b)-n(a)||a.name.localeCompare(b.name))};
+// status shown on the home cards and the all-pets rows
+const left=p=>{const t=iso(new Date);return p.med.reduce((c,m)=>c+(dueOn(m,t)?m.times.split(', ').filter(x=>!p.done[m.id+'|'+t+'|'+x]).length:0),0)};
+function petStatus(p,c){if(c)return '<button class="need" data-need="'+p.id+'">🔔 '+c+' need'+(c>1?'':'s')+' attention ›</button>';const k=left(p);
+return '<span class="tag" style="background:var(--t'+(k?4:2)+');color:var(--c'+(k?4:2)+')">'+(k?k+' dose'+(k>1?'s':'')+' later today':'All good today')+'</span>'}
+function allPets(){const L=alerts();return '<button data-tab="list">‹ Back to Pets</button>'+ranked(L).map(p=>{const c=L.filter(a=>a.p===p).length;
+return '<div class="card row tile prow" role="button" tabindex="0" data-pet="'+p.id+'" style="border-left:6px solid '+hue(p)+'"><span class="av">'+face(p)+'</span><b class="g">'+esc(p.name)+'</b>'+petStatus(p,c)+'</div>'}).join('')}
+// home hero: one general care tip a day, for one of the species in the family
+const TIPS={
+Dog:['Chocolate, grapes, raisins, onions and xylitol (a sweetener) can poison dogs.','Walk in the early morning or evening. Hot pavement can burn paws.','Never leave your dog in a parked car, even for a few minutes.','Brush teeth with dog toothpaste. Human toothpaste can be harmful.','Check ears weekly. Redness or a bad smell is worth a vet visit.','Keep fresh water within reach all day, and more on hot days.','Rabies shots protect your dog and your family. Check when the next one is due.'],
+Cat:['Lilies are very poisonous to cats. Keep them out of your home.','Never give a cat paracetamol. Even a small amount can be deadly.','A cat that strains to pee or cannot pee needs a vet right away.','Scoop the litter box daily. A change in habits can signal illness.','Flea products made for dogs can poison cats. Read the label first.','A scratching post saves your furniture and lets your cat stretch.','Cats often drink little. Offer fresh water in more than one spot.'],
+Bird:['Fumes from overheated non-stick pans can kill birds. Keep them far from the kitchen.','Avocado is poisonous to birds.','Seeds alone are not a full diet. Ask your vet what else to offer.','Change food and water every day.','Birds need a quiet, dark place for 10 to 12 hours of sleep.'],
+Rabbit:['Hay should be most of what your rabbit eats, available all day.','A rabbit that stops eating or pooping needs a vet the same day.','Never lift a rabbit by the ears. Support the chest and hindquarters.','Rabbits overheat easily. Give them shade and a cool spot.','Offer safe things to chew. Their teeth never stop growing.'],
+Other:['Keep fresh, clean water available every day.','Watch for changes in eating, energy or droppings, and tell your vet.','A regular check-up can catch problems early.']};
+function tip(){const n=new Date,day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),h=n.getHours();
+const kind=p=>TIPS[p.species]?p.species:'Other',all=[...new Set(pets.map(kind))].sort(),sp=all[day%all.length],list=TIPS[sp],names=pets.filter(p=>kind(p)==sp).map(p=>p.name);
+const who=names.length>2?names.slice(0,2).join(', ')+' and '+(names.length-2)+' more':names.join(' and ');
+return '<div class="hero tip"><div class="mut">Good '+(h<12?'morning':h<18?'afternoon':'evening')+' · '+n.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'</div><span class="pill">💡 Tip of the day</span><p>'+list[Math.floor(day/all.length)%list.length]+'</p><div class="for"><span>'+({Dog:'🐶',Cat:'🐱',Bird:'🐦',Rabbit:'🐰'}[sp]||'🐾')+'</span><span>For <b>'+esc(who)+'</b></span></div><div class="mut small">General care tip, not vet advice.</div></div>'}
+function list(){me();const n=new Date,t=iso(n),h=n.getHours(),L=alerts(),soon=L.filter(a=>!a.k).length;
+const total=pets.reduce((c,p)=>c+left(p),0);
+const age=p=>{if(!p.birth)return'';const b=day(p.birth),m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);return m<0?'':m<12?m+' mo':Math.floor(m/12)+' yr'};
+return tip()+
+'<h2 class="pethead"><span>'+I.paw+'</span>'+pets.length+' pet'+(pets.length==1?'':'s')+'</h2><div class="grid">'+ranked(L).slice(0,4).map(p=>{const c=L.filter(a=>a.p===p).length;return '<div class="card tile" role="button" tabindex="0" data-pet="'+p.id+'" style="border-top:6px solid '+hue(p)+'"><span class="av">'+face(p)+'</span><b>'+esc(p.name)+'</b><span class="mut">'+esc([p.breed||p.species,age(p)].filter(Boolean).join(' · '))+'</span>'+petStatus(p,c)+'</div>'}).join('')+'</div>'+(pets.length>4?'<button class="showall" data-tab="all">Show all '+pets.length+' furbabies ›</button>':'')+helpCards()}
+// Today header: the selected pet says hello, tap to switch
+function buddy(p,title,recap){const say={Dog:'Woof!',Cat:'Meow!',Bird:'Chirp!',Rabbit:'Hop hop!'}[p.species]||'Hello!';
+return '<button class="buddy" data-swap="1" data-tab="list" style="--pet:'+hue(p)+'" ><span class="face"><span class="av">'+face(p)+'</span></span><span class="bubble"><span class="hi">'+say+(recap?' I\'m '+esc(p.name):'')+' 🐾</span><b>'+(title||'I\'m '+esc(p.name)+'!')+'</b>'+(recap?'':'<span>You\'re viewing my day</span>')+'</span><span class="swap">⇄ Switch pet</span><i aria-hidden="true">🐾</i><i aria-hidden="true">🐾</i></button>'}
+function today(){const p=me(),n=new Date,t=iso(n),now=n.toTimeString().slice(0,5),doses=[];
+for(const m of p.med)if(dueOn(m,t))for(const h of m.times.split(', '))doses.push({m,h,k:m.id+'|'+t+'|'+h});doses.sort((a,b)=>a.h.localeCompare(b.h));
+const vx=p.vax.filter(v=>v.due).sort((a,b)=>a.due.localeCompare(b.due))[0],w=p.visit.filter(v=>v.weight).sort((a,b)=>b.date.localeCompare(a.date))[0];
+const given=doses.filter(d=>p.done[d.k]).length,active=p.med.filter(m=>!m.end||m.end>=t).length;
+const q=(label,icon,tint,type,kind)=>'<button data-add="'+type+'"'+(kind?' data-kind="'+kind+'"':'')+'><span style="background:var(--t'+tint+')">'+I[icon]+'</span>'+label+'</button>';
+const stat=(to,tint,icon,title,big,sub)=>'<button class="stat go" data-focus="'+to+'" style="background:var(--t'+tint+')">'+'<span style="color:var(--c'+tint+')">'+I[icon]+' <strong>'+title+'</strong></span><b>'+big+'</b><span class="mut">'+sub+'</span></button>';
+return buddy(p,'Here is my day!',true).replace('class="buddy"','class="buddy mini"')+'<div class="quick">'+q('Vaccine','syringe',1,'vax')+q('Medicine','pill',2,'med','Medicine')+q('Vitamin','drop',3,'med','Vitamin')+q('Vet visit','vet',4,'visit')+'</div>'+
+'<div class="grid">'+stat('vax',1,'syringe','Next vaccine',vx?day(vx.due).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—',vx?esc(vx.name)+(vx.due<t?' · <span class="warn">overdue</span>':' · '+vx.due.slice(0,4)):'none scheduled')+stat('med',2,'pill','Doses',given+'/'+doses.length,'given today')+stat('med',3,'drop','Active',active,'meds and vitamins')+stat('visit',4,'vet','Weight',w?esc(w.weight)+' kg':'—',w?'as of '+nice(w.date):'add at a vet visit')+'</div>'+
+"<h2>Today's timeline</h2>"+(doses.map(({m,h,k})=>{const done=p.done[k];return card('<div class="row"><div class="g"><b>'+h+' · '+esc(m.name)+'</b><div class="mut">'+esc(m.dose)+'</div>'+(!done&&h<now?'<div class="warn">Not yet marked</div>':'')+'</div><button '+(done?'':'class="p" ')+'data-give="'+p.id+'" data-k="'+k+'">'+(done?'✓ Given':'Mark given')+'</button></div>')}).join('')||card('<span class="mut">Nothing scheduled today.</span>'))}
+
+const KIND={Vitamin:['drop',3],Deworming:['worm',2],'Tick and flea':['bug',4],Medicine:['pill',2],Prescription:['pill',2]};
+const dot=(icon,t)=>'<span class="ic" style="background:var(--t'+t+');color:var(--c'+t+')">'+I[icon]+'</span>';
+const badge=(text,t)=>'<span class="badge" style="background:var(--t'+t+');color:var(--c'+t+')">'+text+'</span>';
+const note=x=>x?'<div class="mut">'+esc(x)+'</div>':'';
+const empty=(e,title,sub)=>'<div class="empty"><b>'+e+'</b><strong>'+title+'</strong><span class="mut">'+sub+'</span></div>';
+const age=p=>{if(!p.birth)return'';const n=new Date,b=day(p.birth),m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth()-(n.getDate()<b.getDate()?1:0);return m<0?'':m<12?m+' mo old':Math.floor(m/12)+' yr old'};
+
+const thumb=x=>'<button class="shot" data-shot="'+esc(x.id)+'" aria-label="Open photo'+(x.caption?': '+esc(x.caption):'')+'"><img src="'+esc(src(x))+'" alt="" loading="lazy"></button>';
+// gallery: a row of years, then one cover per month
+let gYear=null,gMonth=null;
+const PAWFILL='<svg class="pawfill" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="5" cy="11" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="6.5" rx="2.2" ry="2.9"/><ellipse cx="19" cy="11" rx="2.2" ry="2.8"/><path d="M12 11.5c3 0 6 4 6 6.5s-2.5 3-6 2c-3.500 1-6 .5-6-2s3-6.500 6-6.500z"/></svg>';
+function gallery(){const p=me(),L=[...(p.gallery||[])].sort((a,b)=>b.date.localeCompare(a.date)),now=iso(new Date),thisYear=+now.slice(0,4);
+const sample=!L.length,has=k=>{const y=+k.slice(0,4),m=+k.slice(5);return k<=now.slice(0,7)&&(y==thisYear||y==thisYear-1&&m%3==0||y==thisYear-2&&m<=6)};
+const years=[...new Set([0,1,2,3,4].map(n=>thisYear-n).concat(L.map(x=>+x.date.slice(0,4))))].sort((a,b)=>b-a),year=years.includes(gYear)?gYear:thisYear;
+const name=(k,o)=>day(k+'-01').toLocaleDateString(undefined,o),note_='<p class="mut" id="gmsg" role="status">'+esc(galNote)+'</p>';
+const add=(label,icon,attr)=>'<label>'+icon+'<span>'+label+'</span><input type="file" accept="image/*" '+attr+' data-gal></label>';
+if(gMonth&&gMonth.pet==p.id){const k=gMonth.m,M=L.filter(x=>x.date.slice(0,7)==k);
+return '<button data-mback="1">‹ Back to '+k.slice(0,4)+'</button><h2>'+name(k,{month:'long',year:'numeric'})+'</h2>'+note_+(M.length?'<div class="months">'+M.map(x=>'<div class="month">'+thumb(x)+'<span>'+day(x.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span></div>').join('')+'</div>':empty('📸','No photos here','Photos land here by the date they were taken.'))}
+let tiles='';for(let i=1;i<=12;i++){const k=year+'-'+String(i).padStart(2,'0'),M=L.filter(x=>x.date.slice(0,7)==k),label=name(k,{month:'long'});
+tiles+='<div class="month">'+(M.length?'<button class="shot" '+(M.length>1?'data-mopen="'+k+'"':'data-shot="'+esc(M[0].id)+'"')+' aria-label="'+label+', '+M.length+' photo'+(M.length>1?'s':'')+'"><img src="'+esc(src(M[0]))+'" alt="" loading="lazy">'+(M.length>1?'<b>'+M.length+'</b>':'')+'</button>'
+:sample&&has(k)?'<div class="shot sample s'+i%6+'" role="img" aria-label="Sample placeholder for '+label+'"><span>'+face({species:p.species})+'</span><em>Sample</em></div>':'<div class="shot later'+(k>now.slice(0,7)?' future':'')+'">'+PAWFILL+'</div>')+'<span>'+label+'</span></div>'}
+const hint='<p class="mut small">'+(sample?'These are sample placeholders. Your photos will sort themselves by the date they were taken.':'Sorted by the date each photo was taken. Tap a photo to change its date.')+'</p>';
+return buddy(p,'Here are my photos!',true).replace('class="buddy"','class="buddy mini"')+'<div class="addshot">'+add('Take photo',I.photo,'capture="environment"')+add('From gallery',svg('<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.5"/>'),'multiple')+'</div>'+note_+
+'<div class="years">'+years.map(y=>'<button class="yr'+(y==year?' on':'')+'" data-year="'+y+'" aria-pressed="'+(y==year)+'"><i>'+PAWFILL+'</i>'+y+'</button>').join('')+'</div>'+hint+'<div class="months">'+tiles+'</div>'}
+// date the picture was taken, from the JPEG's EXIF data; null when the file has none
+async function takenOn(file){try{const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!=0xFFD8)return null;
+for(let o=2;o+10<v.byteLength;){const marker=v.getUint16(o),len=v.getUint16(o+2);if(marker==0xFFDA)break;
+if(marker==0xFFE1&&v.getUint32(o+4)==0x45786966){const t=o+10,le=v.getUint16(t)==0x4949,u16=p=>v.getUint16(p,le),u32=p=>v.getUint32(p,le),tags={};
+const walk=at=>{for(let i=0,n=u16(at);i<n;i++){const e=at+2+i*12;tags[u16(e)]=e}};walk(t+u32(t+4));if(tags[0x8769])walk(t+u32(tags[0x8769]+8));
+for(const tag of[0x9003,0x9004,0x0132]){const e=tags[tag];if(!e)continue;let x='';const at=t+u32(e+8);for(let i=0;i<10;i++)x+=String.fromCharCode(v.getUint8(at+i));
+const m=/^(\d{4}):(\d\d):(\d\d)$/.exec(x);if(m&&+m[1]>1990&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=31){const d=m[1]+'-'+m[2]+'-'+m[3];if(d<=iso(new Date))return d}}return null}
+o+=2+len}}catch(e){}return null}
+let galNote='';
+// picked photos wait in a review dialog; nothing is stored until Save is tapped
+async function addShots(el){const files=[...el.files],p=me(),camera=el.hasAttribute('capture');if(!files.length||!p)return;el.value='';
+const say=t=>{galNote=t;const m=$('#gmsg');if(m)m.textContent=t};say('Opening…');const wait=[];let bad=0;
+for(const file of files){try{const i=await fileImg(file),k=Math.min(1,(col?1800:1000)/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+const blob=await toBlob(c),taken=new Date(camera?Date.now():Math.min(file.lastModified||Date.now(),Date.now()));
+wait.push({blob,date:await takenOn(file)||iso(taken),url:URL.createObjectURL(blob),caption:''})}catch(e){bad++}}
+say(bad?(bad>1?bad+' photos':'A photo')+' could not be read.':'');if(wait.length)review(p,wait)}
+function review(p,wait){const d=$('#dlg'),many=wait.length>1,urls=wait.map(w=>w.url);let busy=false;
+d.innerHTML='<form><h2 style="margin-top:0">'+(many?'Add '+wait.length+' photos':'Add photo')+'</h2>'+wait.map((w,n)=>'<div class="pend"><img class="full" src="'+w.url+'" alt="Photo '+(n+1)+' to add"><label>Caption<input data-cap="'+n+'" maxlength="80" placeholder="What\'s happening here?"></label><div class="mut small">Taken '+nice(w.date)+'</div></div>').join('')+
+'<p class="warn" id="serr" role="alert"></p><div class="row"><button class="p" id="keep">Save</button><button type="button" id="drop">Cancel</button></div></form>';
+d.showModal();d.scrollTop=0;
+d.addEventListener('close',()=>urls.forEach(u=>URL.revokeObjectURL(u)),{once:true});
+d.oncancel=e=>{if(busy)e.preventDefault()};$('#drop').onclick=()=>d.close();
+d.querySelector('form').onsubmit=async e=>{e.preventDefault();const btn=$('#keep'),no=$('#drop');busy=true;btn.disabled=no.disabled=true;btn.textContent='Saving…';$('#serr').textContent='';
+for(const el of d.querySelectorAll('[data-cap]'))wait[+el.dataset.cap].caption=el.value.trim();
+let last='',added=0;const total=wait.filter(w=>!w.done).length;
+try{for(const w of wait){if(w.done)continue;const up=await store(w.blob,'photo.jpg'),q=pets.find(x=>x.id==p.id);if(!q)throw Error('This pet no longer exists.');
+(q.gallery||=[]).push({...up,date:w.date,caption:w.caption});
+if(!col){try{localStorage.setItem(KEY,JSON.stringify(pets))}catch(_){q.gallery.pop();throw Error('This device is out of space for more photos.')}}
+await save(q);w.done=true;added++;last=w.date}}
+catch(err){busy=false;btn.disabled=no.disabled=false;btn.textContent='Try again';$('#serr').textContent=(added?added+' saved. ':'Not saved. ')+(err&&err.message||'The photo could not be uploaded.');return}
+busy=false;d.oncancel=null;d.close();gYear=+last.slice(0,4);gMonth=null;
+galNote=total>1?total+' photos saved and sorted by date.':'Photo saved to '+day(last).toLocaleDateString(undefined,{month:'long',year:'numeric'})+'.';render();galNote=''}}
+document.addEventListener('change',e=>{if(e.target.matches('[data-gal]'))addShots(e.target)});
+function openShot(id){const p=pets.find(q=>(q.gallery||[]).some(x=>x.id==id));if(!p)return;const x=p.gallery.find(g=>g.id==id),d=$('#dlg');
+d.innerHTML='<img class="full" src="'+esc(src(x))+'" alt="'+esc(x.caption||'Photo of '+p.name)+'"><label>Caption<input id="cap" maxlength="80" value="'+esc(x.caption||'')+'" placeholder="First beach day"></label><label>Date<input id="when" type="date" value="'+esc(x.date)+'"></label><p class="warn" id="serr" role="alert"></p><button class="wide" id="asp">Set as '+esc(p.name)+"\'s profile photo</button>"+'<button class="wide" id="share">📤 Share</button><div class="row"><button class="p" id="keep">Save</button><button data-close>Close</button><span class="g"></span><button id="rm" class="warn">Delete</button></div>';
+d.showModal();d.scrollTop=0;
+const blob=async()=>{const r=await fetch(src(x));if(!r.ok)throw 0;return r.blob()},err=t=>$('#serr').textContent=t;
+$('#keep').onclick=()=>{x.caption=$('#cap').value.trim();x.date=$('#when').value||x.date;d.close();save(p)};
+$('#rm').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Tap again to delete';return}p.gallery=p.gallery.filter(g=>g!==x);d.close();save(p).then(()=>forget([x]))};
+// the file is read up front: sharing must start directly from the tap
+let file=null;blob().then(b=>file=new File([b],(p.name+' '+x.date).replace(/[^\p{L}\p{N} _-]/gu,'')+'.jpg',{type:'image/jpeg'})).catch(()=>{});
+$('#share').onclick=async()=>{const no='Sharing is not available here. It works in the hosted version on a phone.';err('');
+if(!file){err('The photo is still loading. Tap Share again.');return}
+try{if(!navigator.canShare||!navigator.canShare({files:[file]}))throw Error();await navigator.share({files:[file]})}catch(e){if(!e||e.name!='AbortError')err(no)}};
+// the profile gets its own copy, so deleting either one leaves the other
+$('#asp').onclick=async e=>{e.target.disabled=true;try{const old=p.photo;p.photo=await store(await blob(),'photo.jpg');d.close();await save(p);forget([old])}catch(_){e.target.disabled=false;err('Could not set it as the profile photo.')}}}
+const segBar=()=>'<div class="seg">'+[['med','🩺 Medical'],['care','🛁 Care'],['history','🐾 History']].map(([k,l])=>'<button data-htab="'+k+'" class="'+(htab==k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+function history(){const p=me(),L=[];
+for(const k in p.done){const [id,d,h]=k.split('|'),m=p.med.find(x=>x.id==id);if(m){const [ic,t]=KIND[m.kind]||KIND.Medicine;L.push({d,h,ic,t,tag:'Dose given',title:m.name,sub:m.dose})}}
+for(const v of p.vax)if(v.date)L.push({d:v.date,h:'',ic:'syringe',t:1,tag:'Vaccine',title:v.name,sub:v.note});
+for(const v of p.visit)L.push({d:v.date,h:'',ic:'vet',t:4,tag:'Vet visit',title:v.reason||'Weight log',sub:v.weight?v.weight+' kg':''});
+for(const c of p.care||[])for(const d of c.log||[])L.push({d,h:'',ic:'paw',t:2,tag:'Care done',title:careName(c),sub:''});
+for(const g of p.gallery||[])L.push({d:g.date,h:'',ic:'photo',t:3,tag:'Photo',title:g.caption||'A new photo',sub:'',shot:g});
+L.sort((a,b)=>(b.d+b.h).localeCompare(a.d+a.h));
+const n=new Date,today=iso(n),yest=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)),count=tag=>L.filter(x=>x.tag==tag).length;
+const tally=(num,label,t)=>'<div style="background:var(--t'+t+')"><b style="color:var(--c'+t+')">'+num+'</b><span>'+label+'</span></div>';
+const days=[];
+for(const x of L){let g=days.at(-1);if(!g||g.d!=x.d)days.push(g={d:x.d,rows:[]});
+const same=!x.shot&&g.rows.find(r=>!r.shot&&r.tag==x.tag&&r.title==x.title);if(same){if(x.h)same.times.unshift(x.h)}else g.rows.push({...x,times:x.h?[x.h]:[]})}
+const all=opened.has('hist'),out=(all?days:days.slice(0,7)).map(g=>'<h3 class="when">'+(g.d==today?'Today':g.d==yest?'Yesterday':nice(g.d))+'</h3><div class="card list">'+g.rows.map(x=>'<div class="hrow">'+dot(x.ic,x.t)+'<span class="g"><b>'+esc(x.title)+'</b><span>'+esc([x.tag,x.times.join(', '),x.sub].filter(Boolean).join(' · '))+'</span></span>'+(x.shot?thumb(x.shot):'')+'</div>').join('')+'</div>').join('')+(days.length>7?'<button class="showall" data-more="hist">'+(all?'Show less':'Show earlier days')+'</button>':'');
+return profileCard(p)+segBar()+'<div class="tally">'+tally(count('Dose given'),'Doses',2)+tally(count('Vaccine'),'Vaccines',1)+tally(count('Vet visit'),'Vet visits',4)+'</div>'+(out||empty('🐾','No paw prints yet','Doses, vaccines, vet visits and photos will show up here.'))}
+
+const weights=p=>p.visit.filter(v=>+v.weight>0).sort((a,b)=>a.date.localeCompare(b.date));
+function chart(p){const w=weights(p);
+if(w.length<2)return '<div class="card"><b>📈 Weight chart</b><p class="mut">Log weight on two dates to see the trend. Add it with a vet visit using + Add above.</p></div>';
+const v=w.map(x=>+x.weight),t=w.map(x=>+day(x.date)),lo=Math.min(...v),hi=Math.max(...v),last=v.at(-1),diff=+(last-v.at(-2)).toFixed(2);
+const X=i=>t.at(-1)==t[0]?24+i*272/(w.length-1):24+(t[i]-t[0])/(t.at(-1)-t[0])*272,Y=n=>hi==lo?70:110-(n-lo)/(hi-lo)*80,pts=v.map((n,i)=>X(i)+','+Y(n)).join(' ');
+return '<div class="card"><b>📈 Weight chart</b><div class="mut">Latest '+last+' kg · '+(diff?(diff>0?'up ':'down ')+Math.abs(diff)+' kg':'no change')+' since '+nice(w.at(-2).date)+'</div>'+
+'<svg class="chart" viewBox="0 0 320 140" role="img" aria-label="Weight from '+v[0]+' to '+last+' kilograms"><polygon points="'+X(0)+',118 '+pts+' '+X(w.length-1)+',118" class="area"/><polyline points="'+pts+'"/>'+v.map((n,i)=>'<circle cx="'+X(i)+'" cy="'+Y(n)+'" r="4"/>'+(i==0||i==w.length-1||w.length<6?'<text x="'+X(i)+'" y="'+(Y(n)-10)+'">'+n+'</text>':'')).join('')+
+'<text x="24" y="135" style="text-anchor:start">'+nice(w[0].date)+'</text><text x="296" y="135" style="text-anchor:end">'+nice(w.at(-1).date)+'</text></svg></div>'}
+
+function summary(p){const t=iso(new Date),w=weights(p).at(-1);
+const meds=p.med.filter(m=>!m.end||m.end>=t),vis=[...p.visit].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+return [['Pet',[[p.species,p.breed,age(p)].filter(Boolean).join(' · '),p.birth&&'Born '+nice(p.birth),w&&'Weight '+w.weight+' kg ('+nice(w.date)+')',p.chip&&'Microchip '+p.chip].filter(Boolean)],
+['Allergies or conditions',[p.allergy||'None recorded']],
+['Vaccines',p.vax.map(v=>v.name+(v.date?' · given '+nice(v.date):'')+(v.due?' · next '+nice(v.due):''))],
+['Current medicines and vitamins',meds.map(m=>[m.name,m.dose,m.freq+' at '+m.times].filter(Boolean).join(' · '))],
+['Recent vet visits',vis.map(v=>[nice(v.date),v.reason||'Weight log',v.weight&&v.weight+' kg'].filter(Boolean).join(' · '))],
+['Contacts',[p.vet&&'Vet: '+p.vet,p.phone&&'Vet phone: '+p.phone,p.owner&&'Furparent: '+p.owner].filter(Boolean)]].map(([h,l])=>[h,l.length?l:['None recorded']])}
+
+function summaryImage(p){const W=1080,M=60,c=document.createElement('canvas'),g=c.getContext('2d'),rows=[];
+const add=(text,size,bold,color,gap)=>{g.font=(bold?'700 ':'400 ')+size+'px system-ui,sans-serif';const parts=[];let line='';
+for(const word of String(text).split(/\s+/)){let w=word;const next=line?line+' '+w:w;if(g.measureText(next).width<=W-2*M){line=next;continue}if(line)parts.push(line);
+while(g.measureText(w).width>W-2*M){let n=w.length-1;while(n>1&&g.measureText(w.slice(0,n)).width>W-2*M)n--;parts.push(w.slice(0,n));w=w.slice(n)}line=w}
+parts.push(line);parts.forEach((x,i)=>rows.push({x,size,bold,color,gap:i?8:gap}))};
+add(p.name+' · Health summary',54,true,'#3a4558',0);add('From FurBaby Care, '+nice(iso(new Date))+'. Records entered by the furparent.',28,false,'#667085',14);
+for(const [h,l] of summary(p)){add(h,36,true,'#2f7566',44);for(const x of l)add(x,32,false,'#3a4558',16)}
+c.width=W;c.height=rows.reduce((n,r)=>n+r.gap+r.size*1.25,M*2);g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.textBaseline='top';let y=M;
+for(const r of rows){y+=r.gap;g.font=(r.bold?'700 ':'400 ')+r.size+'px system-ui,sans-serif';g.fillStyle=r.color;g.fillText(r.x,M,y);y+=r.size*1.25}return c}
+
+function sheet(kind){const p=me();if(!p)return;const d=$('#dlg');
+if(kind=='summary'){d.innerHTML='<h2 style="margin:0">'+esc(p.name)+'</h2><div class="mut">Health summary</div>'+summary(p).map(([h,l])=>'<h3>'+h+'</h3>'+l.map(x=>'<div class="sline">'+esc(x)+'</div>').join('')).join('')+'<div class="row" style="margin-top:14px"><button class="p" id="save">Save as image</button><button data-close>Close</button></div><p class="mut" id="sm"></p>';
+$('#save').onclick=async()=>{try{const blob=await new Promise((ok,no)=>summaryImage(p).toBlob(b=>b?ok(b):no(),'image/png')),name=(p.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'pet')+' health summary.png';
+if(dl)await dl.save({filename:name,data:blob});else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}$('#sm').textContent='Image ready.'}catch(e){$('#sm').textContent='Could not save the image.'}}}
+else{const field=(h,v,extra='')=>'<div class="sos-row"><div class="mut small">'+h+'</div><b>'+(v?esc(v):'Not added')+'</b>'+extra+'</div>';
+const tel=p.phone?p.phone.replace(/[^\d+]/g,''):'';
+d.innerHTML='<div class="sos-head"><span class="av">'+face(p)+'</span><div><div class="small">🚨 EMERGENCY CARD</div><h2 style="margin:0">'+esc(p.name)+'</h2><div>'+esc([p.breed||p.species,age(p)].filter(Boolean).join(' · '))+'</div></div></div>'+
+field('Allergies or conditions',p.allergy)+field('Vet clinic',p.vet)+field('Vet phone',p.phone,tel?'<div class="row" style="margin-top:6px"><a class="call" href="tel:'+esc(tel)+'">📞 Call</a><button id="copy">Copy number</button></div>':'')+field('Microchip number',p.chip)+field('Furparent contact',p.owner)+
+'<div class="row" style="margin-top:14px"><button class="p" data-edit="pet">Edit details</button><button data-close>Close</button></div>';
+if(tel)$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(p.phone);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy not available'}}}
+d.showModal();d.scrollTop=0}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b&&ready)sheet(b.dataset.sheet)});
+
+// the profile card at the top of all three Health views
+function profileCard(p){const w=p.visit.filter(v=>v.weight).sort((a,b)=>b.date.localeCompare(a.date))[0];
+const facts=[p.breed||p.species,age(p),w&&w.weight+' kg'].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('');
+const head='<div class="profile"><span class="av">'+face(p)+'</span><h1>'+esc(p.name)+'</h1><div class="facts">'+facts+'</div>'+(p.birth?'<div class="mut">🎂 '+nice(p.birth)+'</div>':'')+(p.allergy&&!/^\s*(none|no|n\/a|-)\.?\s*$/i.test(p.allergy)?'<div class="allergy">⚠️ Allergies or conditions: '+esc(p.allergy)+'</div>':'')+(p.vet?'<div class="mut">🩺 '+esc(p.vet)+'</div>':'')+'<div class="acts"><button data-sheet="summary">📋 Health summary</button><button class="sos" data-sheet="emergency">🚨 Emergency card</button></div><button class="edit" data-edit="pet">Edit profile</button></div>';
+return head}
+function petsView(){if(htab=='history')return history();const p=me();if(!p)return'';const t=iso(new Date);
+
+const head=profileCard(p);
+const sec=(type,title,icon,tint,list,row,none,top='')=>{const all=opened.has(type),files=i=>(i.files||[]).length;
+return '<section id="sec-'+type+'" class="sec'+(focusSec==type?' focus':'')+'" tabindex="-1"><div class="row sechead">'+dot(icon,tint)+'<h2 class="g">'+title+(list.length?' <small>'+list.length+'</small>':'')+'</h2><button class="add" data-add="'+type+'" aria-label="Add to '+title+'">+ Add</button></div>'+top+(list.length?'<div class="card list">'+(all?list:list.slice(0,3)).map(i=>{const r=row(i);return '<details class="item"><summary><i style="background:var(--c'+r.t+')"></i><span class="g"><b>'+r.title+'</b><span>'+r.sub+(files(i)?' · 📎 '+files(i):'')+'</span></span>'+r.tag+'</summary><div class="more">'+(r.more||'')+chipsFor(i)+'<button class="editrec" data-edit="'+type+'" data-id="'+i.id+'">✎ Edit</button></div></details>'}).join('')+(list.length>3?'<button class="link all" data-more="'+type+'">'+(all?'Show less':'Show all '+list.length)+'</button>':'')+'</div>':'<button class="none" data-add="'+type+'">'+none+'</button>')+'</section>'};
+if(htab=='care'){const ex=[...(p.expense||[])].sort((a,b)=>b.date.localeCompare(a.date)),sum=l=>l.reduce((n,x)=>n+(+x.amount||0),0),month=ex.filter(x=>x.date.slice(0,7)==t.slice(0,7)),total=sum(month);
+const cats=[...new Set(month.map(x=>x.cat))].map(c=>[c,sum(month.filter(x=>x.cat==c))]).sort((a,b)=>b[1]-a[1]);
+const spent=ex.length?'<details class="card fold"><summary><span class="g">This month <b>'+peso(total)+'</b></span></summary>'+cats.map(([c,n])=>'<div class="row"><span class="g">'+esc(c)+'</span><span>'+peso(n)+'</span></div><div class="bar"><i style="width:'+(total?n/total*100:0)+'%"></i></div>').join('')+'<div class="mut">All time '+peso(sum(ex))+'</div></details>':'';
+return head+segBar()+
+sec('care','Care routines','paw',2,[...(p.care||[])].sort((a,b)=>careNext(a).localeCompare(careNext(b))),c=>{const nx=careNext(c);return{t:2,title:esc(careName(c)),sub:'<em class="'+(nx<=t?'warn':'')+'">'+(nx<t?'Overdue since '+nice(nx):nx==t?'Due today':'Next '+nice(nx))+'</em>',more:'<div class="mut">Every '+esc(c.every)+' days · '+(c.last?'last '+nice(c.last):'not done yet')+'</div>'+note(c.note),tag:c.last==t?badge('Done',2):'<button class="done" data-done="'+p.id+'" data-k="'+c.id+'">✓ Done</button>'}},'🛁 Add a bath, nail trim or ear cleaning')+
+sec('supply','Supplies','box',3,p.supply||[],x=>{const n=daysLeft(x);return{t:3,title:esc(x.name),sub:'About '+remaining(x)+' '+esc(x.unit)+' left',more:'<div class="mut">'+esc(x.type)+' · uses '+esc(x.perDay)+' '+esc(x.unit)+' a day</div>',tag:n==null?'':badge(n+(n==1?' day':' days'),low(x)?1:2)}},'📦 Track food, medicine or vitamins')+
+sec('expense','Expenses','wallet',4,ex,x=>({t:4,title:esc(x.cat),sub:nice(x.date),more:note(x.note),tag:badge(peso(x.amount),4)}),'💰 Add the first expense',spent)+
+'<p class="mut" style="text-align:center">Tap a row for details. Supply amounts are estimates from daily use.</p>'}
+return head+segBar()+
+sec('vax','Vaccines','syringe',1,p.vax,v=>{const left=v.due?Math.round((day(v.due)-day(t))/864e5):null;return{t:1,title:esc(v.name),sub:v.due?'Next '+nice(v.due):v.date?'Given '+nice(v.date):'No date yet',more:(v.date?'<div class="mut">Given '+nice(v.date)+'</div>':'')+note(v.note),tag:left==null?'':left<0?badge('Overdue',1):left<=30?badge(left?'Due in '+left+'d':'Due today',4):badge('Up to date',2)}},'💉 Add the first vaccine record')+
+sec('med','Meds and vitamins','pill',3,p.med,m=>{const tint=(KIND[m.kind]||KIND.Medicine)[1];return{t:tint,title:esc(m.name),sub:esc(m.freq+' at '+m.times),more:'<div class="mut">'+esc(m.kind)+(m.dose?' · '+esc(m.dose):'')+'</div><div class="mut">'+nice(m.start)+(m.end?' to '+nice(m.end):' onward')+'</div>'+note(m.note),tag:m.end&&m.end<t?badge('Ended',4):m.start>t?badge('Upcoming',3):badge('Active',2)}},'💊 Add a prescription or vitamin')+
+sec('visit','Vet visits','vet',4,[...p.visit].sort((a,b)=>b.date.localeCompare(a.date)),v=>({t:4,title:esc(v.reason||'Weight log'),sub:nice(v.date),more:note(v.note),tag:v.weight?badge(esc(v.weight)+' kg',4):''}),'🩺 Add the first vet visit',weights(p).length>1?'<details class="card fold"><summary><span class="g">📈 Weight chart</span></summary>'+chart(p)+'</details>':'')+
+'<p class="mut" style="text-align:center">Tap a row for details.</p>'}
+
+const about=()=>'<h2>Help and legal</h2>'+card('<button class="wide" data-info="privacy">Privacy policy ›</button><button class="wide" data-info="terms">Terms of use ›</button><button class="wide" data-info="support">Help and support ›</button>')+card('<b>🩺 Not veterinary advice</b><p class="mut" style="margin:4px 0 0">'+VET+'</p>');
+function more(){return '<h2>Account</h2>'+card('<button class="wide" id="out">Sign out</button><button class="wide warn" data-info="delete">Delete account</button><p class="mut" style="margin:4px 0 0">Deleting permanently removes your pets, records, photos and attachments.</p>')+'<h2>Backup</h2>'+card('<p class="mut">Backups keep your records. Photos and attachments stay in the app and are not inside the file.</p><button id="bk">Download backup</button><label>Restore from a backup file<input type="file" id="rs" accept=".json"></label>')+'<div class="mut" id="msg"></div>'+about()}
+
+async function give(name,data){const m=$('#msg');try{if(dl)await dl.save({filename:name,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click()}m.textContent='File ready: '+name}catch(e){m.textContent='Download did not finish.'}}
+
+const addDays=(d,n)=>{const x=day(d);x.setDate(x.getDate()+n);return iso(x)};
+const careName=c=>c.name||c.kind;
+const careNext=c=>c.last?addDays(c.last,Math.max(1,Math.round(+c.every)||1)):iso(new Date);
+const remaining=x=>{const used=Math.max(0,Math.round((day(iso(new Date))-day(x.asof||iso(new Date)))/864e5));return Math.max(0,+(+x.left-used*(+x.perDay||0)).toFixed(2))};
+const daysLeft=x=>+x.perDay>0?Math.floor(remaining(x)/x.perDay+1e-9):null;
+const low=x=>{const d=daysLeft(x);return d!=null&&d<=+x.warn};
+const peso=n=>'₱'+(+n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+function alerts(){const n=new Date,t=iso(n),now=n.toTimeString().slice(0,5),L=[];
+for(const p of pets){for(const m of p.med)if(dueOn(m,t))for(const h of m.times.split(', ')){const k=m.id+'|'+t+'|'+h;if(h<=now&&!p.done[k])L.push({ico:({Vitamin:'drop',Deworming:'worm','Tick and flea':'bug'})[m.kind]||'pill',type:m.kind,sort:'1'+h,key:p.id+k,p,k,title:p.name+': '+m.name,sub:'Due at '+h+(m.dose?' · '+m.dose:'')})}
+for(const v of p.vax){const d=v.due&&Math.round((day(v.due)-day(t))/864e5);if(v.due&&d<=7)L.push({ico:'syringe',type:'Vaccine',sort:(d<0?'0':'2')+v.due,key:v.id+v.due,p,title:p.name+': '+v.name,sub:d<0?'Vaccine overdue since '+nice(v.due):d?'Vaccine due '+nice(v.due):'Vaccine due today'})}}
+for(const p of pets){for(const c of p.care||[]){const nx=careNext(c);if(nx<=t)L.push({ico:'paw',type:'Care',sort:'1y'+nx,key:c.id+nx,p,care:c.id,title:p.name+': '+careName(c),sub:nx<t?'Overdue since '+nice(nx):'Due today'})}
+for(const x of p.supply||[])if(low(x))L.push({ico:'box',type:'Supply',sort:'1z',key:x.id+t,p,seg:'care',title:p.name+': '+x.name,sub:daysLeft(x)?'About '+daysLeft(x)+' days left':'Running out today'})}
+return L.sort((a,b)=>a.sort.localeCompare(b.sort))}
+const HUES=['#c8553d','#2f6fb3','#7a55b8','#23826b','#a86a00','#b8487a'];
+const hue=p=>HUES[Math.max(0,pets.map(x=>x.id).sort().indexOf(p.id))%HUES.length];
+const item=a=>{const c=hue(a.p);return '<div class="row alert"><span class="ic" style="background:'+c+'1f;color:'+c+'" title="'+esc(a.type)+'">'+I[a.ico]+'</span><div class="g"><b>'+esc(a.title)+'</b><div class="mut">'+esc(a.type+' · '+a.sub)+'</div></div>'+(a.k?'<button class="p" data-give="'+a.p.id+'" data-k="'+a.k+'">Given</button>':a.care?'<button data-done="'+a.p.id+'" data-k="'+a.care+'">Done</button>':'<button data-pet="'+a.p.id+'" data-seg="'+(a.seg||'med')+'">View</button>')+'</div>'};
+let needId=null,focusSec=null,htab='med',needFrom='list';
+const allView=()=>{const p=pets.find(x=>x.id==needId),L=alerts().filter(a=>a.p===p);return '<button data-tab="'+needFrom+'">‹ Back</button>'+(L.length?'<section class="attn"><div class="row"><h2 class="g">'+esc(p.name)+'</h2><span class="count">'+L.length+'</span></div>'+L.map(item).join('')+'</section>':card('<b>✅ All caught up</b><div class="mut">Nothing needs attention'+(p?' for '+esc(p.name):'')+'.</div>'))};
+let seen=new Set;
+function notify(){if(!ready)return;const L=alerts(),b=$('#bell');b.hidden=!pets.length;b.innerHTML='🔔'+(L.length?'<i>'+L.length+'</i>':'');b.setAttribute('aria-label',L.length+' notifications');
+const fresh=L.filter(a=>!seen.has(a.key));fresh.forEach(a=>seen.add(a.key));const T=$('#toast');
+if(fresh.length){T.innerHTML=item(fresh[0])+(fresh.length>1?'<div class="mut">+'+(fresh.length-1)+' more. Tap the bell.</div>':'')+'<button data-close>Dismiss</button>';T.hidden=false;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+else if(!L.some(a=>T.textContent.includes(a.title)))T.hidden=true;
+if($('#dlg').open&&$('#list'))$('#list').innerHTML=L.map(item).join('')||'<p class="mut">All caught up.</p>'}
+document.addEventListener('click',e=>{if(!e.target.closest('#bell'))return;$('#toast').hidden=true;$('#dlg').innerHTML='<h2 style="margin-top:0">Notifications</h2><div id="list"></div><button data-close>Close</button>';$('#dlg').showModal();notify()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){$('#toast').hidden=true;$('#dlg').close()}});
+document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.tile')){e.preventDefault();e.target.click()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){render()}});
+const helpCards=()=>'<h2>Find help nearby</h2><div class="grid"><button class="card tile" data-near="vet"><span class="ic" style="background:var(--t2);color:var(--c2)">'+I.vet+'</span><b>Vet clinics</b><span class="mut">For your furbaby</span></button><button class="card tile" data-near="abc"><span class="ic" style="background:var(--t1);color:var(--c1)">'+I.syringe+'</span><b>Animal Bite Center</b><span class="mut">For people bitten</span></button></div>';
+const NEAR={vet:{title:'Nearby vet clinics',word:'vet clinics',filters:['["amenity"="veterinary"]']},
+abc:{title:'Nearby bite centers',word:'animal bite centers',filters:['["name"~"animal ?bite",i]']}};
+let near={kind:'vet',state:'idle',pos:null,list:[],msg:''},nearRun=0,map=null;
+const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const far=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
+const getPos=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:2});navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),no,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})});
+async function places(kind,[la,lo]){let found=[];
+for(const radius of [5000,15000,50000]){const at='(around:'+radius+','+la.toFixed(3)+','+lo.toFixed(3)+')';
+const q='[out:json][timeout:25];('+NEAR[kind].filters.map(x=>'nwr'+x+at+';').join('')+');out center 300;';
+const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q}),signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(r.status);
+const j=await r.json();if(j.remark&&!j.elements.length)throw Error(j.remark);
+found=j.elements.map(e=>{const t=e.tags||{},y=e.lat??e.center?.lat,x=e.lon??e.center?.lon;return{y,x,d:km(la,lo,y,x),name:t.name||(kind=='vet'?'Vet clinic (no name listed)':'Bite center (no name listed)'),addr:[t['addr:housenumber'],t['addr:street'],t['addr:suburb'],t['addr:city']].filter(Boolean).join(' ')||t['addr:full']||'',phone:t.phone||t['contact:phone']||t['contact:mobile']||'',hours:t.opening_hours||''}}).filter(p=>isFinite(p.d)).sort((a,b)=>a.d-b.d);
+if(found.length>=10)break}
+return found.slice(0,10)}
+async function findNear(kind){const run=++nearRun;near={kind,state:'locating',pos:null,list:[],msg:''};tab='nearby';render();scrollTo(0,0);
+if(window.claude){near.state='error';near.msg='This preview cannot use your location or load map data. Real places appear only in the hosted version of the app.';render();return}
+try{const pos=await getPos();if(run!=nearRun)return;near.pos=pos;near.state='loading';if(tab=='nearby')render();
+const list=await places(kind,pos);if(run!=nearRun)return;near.list=list;near.state='done'}
+catch(e){if(run!=nearRun)return;near.state='error';near.msg=near.pos?'Could not load places. Check your internet connection and try again.':e&&e.code==1?'Location access is off. Allow location for this app in your phone or browser settings, then try again.':'Could not get your location. Check that location is turned on, then try again.'}
+if(tab=='nearby')render()}
+let washEnd=0;
+const washText=()=>{if(!washEnd)return'⏱ Start 15-minute timer';const n=Math.max(0,Math.round((washEnd-Date.now())/1000));return n?'💦 Keep washing · '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'✓ 15 minutes done'};
+document.addEventListener('click',e=>{const b=e.target.closest('#wash');if(!b)return;washEnd=washEnd?0:Date.now()+900000;b.textContent=washText()});
+setInterval(()=>{const b=$('#wash');if(b&&washEnd){const t=washText();if(t.startsWith('✓')&&b.textContent!=t){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}b.textContent=t}},1000);
+function biteSteps(){const step=(n,icon,t,title,text,extra='')=>'<li><span class="ic" style="background:var(--t'+t+');color:var(--c'+t+')">'+I[icon]+'</span><div class="card"><div class="small" style="color:var(--c'+t+')">STEP '+n+'</div><b>'+title+'</b><div class="mut">'+text+'</div>'+extra+'</div></li>';
+return '<div class="bite-head"><b>🐾 Bitten or scratched?</b><span>Stay calm and act now. Follow these steps.</span></div><ol class="steps">'+
+step(1,'drop',2,'Wash for 15 minutes','Use soap and running water, right away.','<button id="wash">'+washText()+'</button>')+
+step(2,'bottle',3,'Apply antiseptic','Use povidone-iodine if you have it. Do not put garlic, chili, plant juice or other home remedies on the wound.')+
+step(3,'vet',1,'See a doctor or bite center','Go right away, even if the wound looks small. They decide if you need anti-rabies shots.')+
+step(4,'eye',4,'Watch the animal','Only if it is safe, keep it confined and observe it for 10 days. Do not wait for this before getting care.')+
+'</ol><div class="urgent">🚑 Deep wound, heavy bleeding, or a bite on the face or neck? Get emergency care now.</div>'}
+function sampleMap(){const isVet=near.kind=='vet';const pin=(x,y,color,mark,label)=>'<g transform="translate('+x+' '+y+')" role="img" aria-label="'+label+'"><path d="M0 0C-4-9-13-14-13-24a13 13 0 0 1 26 0C13-14 4-9 0 0z" fill="'+color+'" stroke="#fff" stroke-width="2"/><text y="-19.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">'+mark+'</text></g>';
+const vet=(x,y)=>pin(x,y,'#2f7566','V','Sample vet clinic'),abc=(x,y)=>pin(x,y,'#a84f3f','+','Sample animal bite center');
+return '<figure class="sample"><svg class="fake" viewBox="0 0 340 250"><rect width="340" height="250" fill="#eef0e6"/><path d="M205 0h60c-8 45 30 70 75 82v55c-60-8-125-55-135-137z" fill="#cfe3f7"/><rect x="24" y="24" width="74" height="54" rx="10" fill="#d5ead9"/><rect x="232" y="176" width="86" height="54" rx="10" fill="#d5ead9"/>'+
+'<g stroke="#fff" fill="none" stroke-linecap="round"><path d="M-10 108L350 158M118-10L156 260" stroke-width="14"/><path d="M-10 196L220 214M36-10L62 260M-10 42L200 66M250 120L268 260M196 90L350 30" stroke-width="7"/></g>'+
+'<circle cx="139" cy="125" r="24" fill="#2f6fb3" opacity=".18"/><circle cx="139" cy="125" r="8" fill="#2f6fb3" stroke="#fff" stroke-width="3"><title>You (sample position)</title></circle><text x="139" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#3a4558">You</text>'+
+[[80,104],[204,82],[188,184],[296,196]].map(([x,y])=>isVet?vet(x,y):abc(x,y)).join('')+'<rect x="8" y="8" width="96" height="22" rx="11" fill="#3a4558"/><text x="56" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">SAMPLE MAP</text></svg>'+
+'<figcaption><span><i style="background:#2f6fb3"></i>You</span>'+(isVet?'<span><i style="background:#2f7566"></i>V Vet clinic</span>':'<span><i style="background:#a84f3f"></i>+ Bite center</span>')+'</figcaption><p class="mut">Placeholder only. These are not real places or your real location.</p></figure>'}
+function nearby(){const c=NEAR[near.kind];
+const tip=near.kind=='abc'?biteSteps():'';
+let body='';
+if(near.state=='locating'||near.state=='loading')body='<div class="empty"><b>📍</b><strong>'+(near.state=='locating'?'Finding your location…':'Looking for '+c.word+'…')+'</strong><span class="mut">Allow location access if your phone asks.</span></div>';
+else if(near.state=='error')body='<div class="card"><p class="warn" style="margin-top:0">'+near.msg+'</p>'+(window.claude?'':'<button data-near="'+near.kind+'">Try again</button>')+'</div>';
+else if(near.state=='done'){body='<div id="map" role="img" aria-label="Map of your location and nearby places"></div><p class="mut">🔵 You · numbered dots are places. Distances are straight-line, not travel distance.</p>'+
+(near.list.length<10?'<p class="mut">OpenStreetMap lists '+(near.list.length||'no')+' '+c.word+' within 50 km.</p>':'')+
+near.list.map((p,i)=>{const tel=p.phone.split(';')[0].replace(/[^\d+]/g,'');return '<div class="card place"><div class="row"><span class="num">'+(i+1)+'</span><div class="g"><b>'+esc(p.name)+'</b>'+(p.addr?'<div class="mut">'+esc(p.addr)+'</div>':'')+(p.hours?'<div class="mut">Hours: '+esc(p.hours)+'</div>':'')+'</div><strong>'+far(p.d)+'</strong></div><div class="acts"><a href="https://www.openstreetmap.org/directions?from='+near.pos[0]+'%2C'+near.pos[1]+'&to='+(+p.y)+'%2C'+(+p.x)+'" target="_blank" rel="noopener">🧭 Directions</a>'+(tel?'<a href="tel:'+tel+'">📞 '+esc(p.phone.split(';')[0])+'</a>':'')+'</div></div>'}).join('')+
+'<button class="wide" data-near="'+near.kind+'">↻ Update my location</button><p class="mut">Data © OpenStreetMap contributors. It may be incomplete or out of date, so call before you go.</p>'}
+return '<button data-tab="list">‹ Back to Pets</button>'+tip+(near.state=='done'?'':sampleMap())+body}
+function drawMap(){if(map){map.remove();map=null}const el=$('#map');if(!el)return;if(!window.L){el.textContent='The map could not load. The list below still works.';return}
+map=L.map(el).setView(near.pos,14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+L.circleMarker(near.pos,{radius:9,color:'#fff',weight:3,fillColor:'#2f6fb3',fillOpacity:1}).addTo(map).bindPopup('You are here');
+near.list.forEach((p,i)=>L.marker([p.y,p.x],{icon:L.divIcon({className:'',html:'<span class="num">'+(i+1)+'</span>',iconSize:[28,28]})}).addTo(map).bindPopup(esc(p.name)+'<br>'+far(p.d)));
+if(near.list.length)map.fitBounds([near.pos,...near.list.map(p=>[p.y,p.x])],{padding:[24,24],maxZoom:16})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-near]');if(b&&ready)findNear(b.dataset.near)});
+function render(){queueMicrotask(notify);queueMicrotask(drawMap);
+const nb=([k,l,i])=>'<button data-tab="'+k+'" class="'+(tab==k||(tab=='alerts'||tab=='nearby'||tab=='all')&&k=='list'?'on':'')+'">'+I[i]+l+'</button>';
+$('#nav').innerHTML=[['list','Pets','paw'],['today','Today','cal']].map(nb).join('')+'<button id="fab" data-add="pet" aria-label="Add pet">'+svg('<path d="M12 5v14M5 12h14"/>')+'</button>'+[['gallery','Gallery','photo'],['pets','Health','heart']].map(nb).join('');
+$('#top').innerHTML='<span class="g">'+({today:'FurBaby Care',gallery:'Gallery',list:'FurBaby Care',alerts:'Needs attention',nearby:NEAR[near.kind].title,all:'All furbabies',pets:'Health',more:'Settings'})[tab]+'</span><button id="bell" hidden></button><button data-tab="more" aria-label="Settings" class="'+(tab=='more'?'on':'')+'">'+I.gear+'</button>';
+if(!ready)return;
+$('#view').innerHTML=tab=='more'?more():!pets.length&&tab!='nearby'?'<div class="hero"><div><h1>FurBaby Care</h1><div>Your furbaby\'s health, in one place</div></div><b>🐾</b></div>'+card('<b>Add your first furbaby</b><p class="mut">Then record vaccines, prescriptions and schedules.</p><p class="mut">Tap the <b>+</b> button below to start.</p>')+helpCards():tab=='today'?today():tab=='gallery'?gallery():tab=='nearby'?nearby():tab=='list'?list():tab=='all'?allPets():tab=='alerts'?allView():petsView();
+if(tab=='more'){$('#out').onclick=()=>{remember(false);gate('in')};$('#bk').onclick=()=>give('furbaby-backup.json',JSON.stringify(pets));
+$('#rs').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d))throw 0;
+for(const q of d){if(!/^\w+$/.test(q.id)||!q.name)throw 0;const n={...q,vax:q.vax||[],med:q.med||[],visit:q.visit||[],done:q.done||{}};for(const l of [n.vax,n.med,n.visit,n.care||[],n.supply||[],n.expense||[]])for(const i of l)if(!/^\w+$/.test(i.id))throw 0;
+const i=pets.findIndex(p=>p.id==n.id);i<0?pets.push(n):pets[i]=n;await save(n)}$('#msg').textContent='Backup restored.'}catch(_){$('#msg').textContent='That file is not a FurBaby backup.'}}}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-htab],[data-done],[data-focus],[data-need],[data-view],[data-tab],[data-pet],[data-add],[data-edit],[data-give],[data-shot],[data-year],[data-mopen],[data-mback],[data-more]');if(!b||!ready&&!b.dataset.tab)return;const d=b.dataset;const p=pets.find(x=>x.id==cur);
+if(d.tab||d.pet||d.need)focusSec=null;
+if(d.swap)backTo=[tab,htab];else if(d.tab)backTo=null;
+if(d.shot){openShot(d.shot);return}
+if(d.more){opened.has(d.more)?opened.delete(d.more):opened.add(d.more);const y=scrollY;render();scrollTo(0,y);return}
+if(d.tab)gMonth=null;
+if(d.year){gYear=+d.year;render();return}
+if(d.mopen){gMonth={pet:cur||me().id,m:d.mopen};render();scrollTo(0,0);return}
+if(d.mback){gMonth=null;render();return}
+if(d.pet&&backTo&&b.matches('.tile')){cur=d.pet;[tab,htab]=backTo;backTo=null;render();scrollTo(0,0);return}
+if(d.htab){htab=d.htab;focusSec=null;render()}else if(d.done){const q=pets.find(x=>x.id==d.done),c=q&&(q.care||[]).find(x=>x.id==d.k);if(c){const t=iso(new Date);c.last=t;c.log=[...new Set([...(c.log||[]),t])];save(q);notify()}}else if(d.focus){htab='med';focusSec=d.focus;tab='pets';render();const el=$('#sec-'+focusSec);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start'})}}else if(d.need){needFrom=tab=='all'?'all':'list';needId=d.need;tab='alerts';render();scrollTo(0,0)}else if(d.view){const x=pets.flatMap(filesOf).find(f=>f.id==d.view);if(x)view(x)}else if(d.tab){tab=d.tab;render()}else if(d.pet){$('#dlg').close();cur=d.pet;htab=d.seg||'med';tab=b.matches('.tile')?'today':'pets';render();scrollTo(0,0)}else if(d.add)form(d.add,p,null,d.kind&&{kind:d.kind});
+else if(d.edit)$('#dlg').close(),form(d.edit,p,d.edit=='pet'?p:p[d.edit].find(i=>i.id==d.id));
+else{const q=pets.find(x=>x.id==d.give);q.done[d.k]?delete q.done[d.k]:q.done[d.k]=1;save(q)}});
+
+function start(note){ready=true;$('#sync').textContent=note;render()}
+(async()=>{render();let db,user;
+try{if(window.claude){dl=await claude.use('downloads');db=await claude.use('db');assets=await claude.use('assets');user=await claude.use('user')}}catch(e){}
+if(db&&user){try{const c=db.collection('data/users/'+await user.id());
+c.onSnapshot(s=>{col=c;pets=s.docs.map(d=>JSON.parse(JSON.stringify(d.data())));start('Saved privately to your account')},()=>fail());return}catch(e){}}
+pets=local();start('Saved on this device only')})();
+const GOOGLE_G='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAWz0lEQVR4Xt2ceZAd1XXGv9v93oyWGc0gtCGEJJAtFiMwBIwLBJRxwE4IITaL2QxxTNmkqJgY55+kYlcqpiouJ64KxgaTwmU7JLar2B074CXBAkEoxzaWZBVLAEtCOwiNlhnNvPe6b+o759zu+96sjN6Myj5SV/freUv3r7+z3KXbee89jpTt2gm89gr8jl3wr70Kvna7d4IH5HbtAuJDm90FdHUBCxfpesUKuBUrgBPeofuOkLlpBdh/EHh2LfJ164H1vwJ2t0CKzDW9aHqlJpS54YCFC4HT3g2cdjrcuecBs2dPG87pAbj+V/D3/yv8q69AILYaAZnanHOgU8TIZN/wD9keB7jEtm197mq4i38feO85Uw5y6gD2H4R/9CH4Rx4EDvaXqqFmDNJI4ILxPQI1giufTRJjbQAFHre5JEDC1yngUmDhArjrrgFWnQIsmD8lMNsPkOAeewD+sYeAA/3qauJyBNJyDsE1RwjDIzhtpDT7Pn6eoAhRQKZAUimAOpdCtEyQ114BXHR+2yG2FaB/8nH4++5ScDlPMtF1OGGezARz1jCAArvVbQmO0BLAm+pcApdU4HnB7DPhU37+PLhrPwy8v30g2wPwjR3wd98Bz8SQ82QckDkgJzA7caqvUKP4sYGNZBnHQvX1ZjeWz5jLBtd1FSCpmvtWFCgSOImN+nn+c/IzDAk58L7zgeuuABYsOGxFHjZA/8PvAg/cBxw4qPCyBD6ACxB5Op7JoYhwzUpsiXPCLgCU87aUKy5LgMFluQ4AU1FeEQvD9clzaArK7Xu4zoCF84G/vBVYdephQZw8wIED8I/dCzzxXYEmiwB0CpAL91GBAtSwxCqMVdYaHuPX4qK2Q+KduWtIFqJAwqP7MslYFpck5BWYLIwnBlK2PXD9NcD1100a4uQAvrUd/p5PA5tehstSeCqtQWCpwPIClNAIlQBDEokTSaTCuM4L5UyswGLbQkJwVX5/avCSVC6WfFVw1wAsqC4GWCjSA5dfDtxyy6QghgJq4vbWNvi7/hTY/gKQevgkBxIv2y7VbRf28eoz5sjalmESNBcN/h1gNsVID2QZkIeyJo+2Nbi6nKqj2ni1qLaGLnndFm63LFRlngGPPgQ8++zEGURG3U/c9m4F7r0Jbv8O+NTYFy6priMgRGmWNSQbRj9RpETdN6xIjpNK2A5Jp4AbfptA+Z9vILTwO3RTQs7UZcPrArAdp2QWuvFNwLnnTpzDpAD2bQW+cQNwYAeQMinIdY9ABWCqAseyghkwCW6rYLWIDvEseFtol0UZuXhP5OoGDEwMhEiOEttCkhE5K7zCXQ1gsV+h2wkAN9wIfPTGScGjTUyB+7cC374W6N8OVEPlL7lVSgSxODkwNsmJWRKRK83g7+1cQ4oMZUrItC1KFY+132hRsncsTRgeeDxWbAYPKFQXXNoShnAOx+uBG24CPnrTpOFNDODQfuDBq4CBbUCVNZbBUAe0uoxX3P6UMmmIPLXs8jm8JBOLX1Qkt4N6Q4eAvNm+Uz6r72cZYn4qf9ZkrmWJ8ij/rt+rf9MrZccl7hJfaK/gCPAwbXwF/uKfgEObTXk0Komnwqsv5WqR9BRKBlR4sHRhnkDCVG/Ks5MSt+RXWbxUqZmStQRxXd3ws2fpPuna0sJaLkjRJokvhB1JEUp4fJGrxgdKcG2AN74CX7gXeOlrCi8E3CIhjJLAGftCkBaA5qZBVSohi0F6Vu6Ed2pX1AkrgNPPALpmg/1/w5pz7M0hzA3sDlsPvPpqqZ8ihBi4ptBiHkHITBiH6bZNkWbU/sCBLcATF4IFs9R4jQRopEDdAfUEqHOba+7X1z7sl9f2fvlcaKGk+l2sDWd1wf3xlXAXf3DyHaLskL3/fgW6c4eFgAArjqtWCTBhtEl5wUYHuPZSYNczETxrbdQCMIMUg7RtX68YaAIrQfqGg5vZA1x6FdzlV4nK2maPPgw8/KAqVCzK6KI8ZtvDj3mtNjLAbf8GrLulhMeWRVBhpDhVYwqFyjVVqcr0BVhCVKDukmuAqz/eXnCxiSK/Bfz4hxYlLbZOgfLGVuAzJwH9r2tzrGimmfKCexKeuHSi4AgxwKzRnfm3iri161kC97G/A045s22CG9PYifu1e1SFbcq2o9nwLLz5DqCxCag6SMkRloZlNGZOJhQ28KUkNFeJeq2swpUa0S85EcknvgQcvXh64NE+dKWOkWxYB/zJFVP6u80uPLQZ2HgxMLC57ASQLinrHBA3DgnFFEn1NVL4ISqwAl9L4IcqyGtVYP67UPnk1+Fmdk/pSRxJa1bggTVAbZOUcKIuZksqLtOaTxZRpP3dGiXa4HDwiXRdImPr4JhT0HHj1+Fm/O7CG14Hbr9D4dCkwKerWs0WGh0Cj70uWggLvCRB7nJpG7D57nuWYMaVd/7Ow2sG2Pc9oL5ZgdGssVE0gQgsM6AS/3IB5wnOERyVl6Luqui++ltIuqcx5h1BK11433+Ym4bmUYBobdQwxEhlEp70DHvkLkGWODSQoI4Unaf/BZLuY4/gKU2vaRLJ9gEbFlkHQFSAhra59GpYr7L0Djnk7LrPUmSNKhpZB2r1mcgqJ+DoP/iv6T2DI2yqwINPFz0eRZ+4cAw9wFbYW4NeB9qcqDBDioaroJZX0XP2F47w6Uy/KcDgvgFaaMYXAwzWlgwgpTPFgeNdGV3XV+AWnIfOeWdP/xkcYVOA/WtLBVoPybBu+ODZhJcn8GmKHCmyvIJ60oE5Syffq/vbbBXUtgC118tR/6KD01w4AA2ZmWadwMy6GUfIZi7HrAXv+23mMGlTgAItjL1GSaSAFpU2Nv6Qc94JY6CroNo7dbOgnt+URUOVdlGbJ3mYtRy3HXOxV7ol9TyKuV8jTNeJv1tTgCXQ6Le7ZzisWMTWBsdEgvu2wrKEUQ436k9L+WIzAzzoxgm6F10+6Ss4nt3672yEx8axEOu1Dtuh789OWAe7rHVkY3aydokVE2HeTAlTu3YVVvg+bd6HfeXvrl6Z4B+uDgCpQEkS0ehZ6yUONWEB1bJwksC5ozCj56zxOEza6py6EQfkYhwqmn3Ad8gIXdmxUaotDEzp4GcxKigDXM1DriI2goq6woV1GCawt7+wuzydCuqvl+MRBcTYLUJ3fpxnODSpbbtq18mThjMRY6FeWlBWhNQ8QxQUx+/QIBim33A9qMjmXMmmf1mB6Ad11NFmPOgObN1fhosE2X77UBTnCiuniKnxKtqgEgd4nEd11okT4XAYJo5qS4BUDgJqZaUlVXBXPU9V3FiL8Whah33hc1rvRsdg9e/2ffo5VaDBKblFzbl4FDwCa91/SCtt7JYfwVpTw3g2wkSvIgBElVhTVBrrN5pGQ0ewBFmf7TbmxSdavzZca401ck2SHGnn1Ld7h43ODb/khbUedhjNjM8mbI8FrphFMspv7TAFNo9Nhg6D4pvLoBwdosJzzL/sgwlTUKfORjvR0fbHNpH30OKLJFKxD473eZ2xXUyJCDMCZKNcQhYqLr1Oq0gYeUKX/hRbCBmtJxursek9UUiP4UhWjY41bMegRnp/4f5Rq5YW9UhHX9GqwNJBLDxzRgIBNqZFgeFyCrxRplnH8S3oIP5csFYX19JG/zqS+/MNTe7fIskEHUus+znEwDARJ8zkjBRa7NMZT+xK8FJHTp+1nkCrjeZyrbGsyWXDbLeWLws+KMpu/aMZp7PbRJ7Y8UcIuVFi1qO0eVkcQ5liC4ng7Vr8OTv85gQSvWGs37DTVQ+wwBZ4JuhY2jwBUTQbZjPpNWCfq/yzeXdeRj846yqDP7Tu7Z7X27bRVBVcOpzYeGqMQajPlp8Y8zeit4b3dc3Qz1ZQJcDWlKPXK9yHKJO2wxwhWdtsKzrx0GtvG8jhWFGWtNzENCqAsaTVYq1vLc7ZOqCC8fXiOfoqwcxVUVe+qkz1RoWp+viG3HNPjtxz4SBSrku2F40DTx0OkzGtmMBpFlxxtJg0rgxHiGVFEmktZ8JkVusmCDGR1m0KbHJhPViDWJQu5rAGTuHp8GUdHjWfY7DvsSkDqGWSJTbT2VjuNmGLQLYOA42UL+J9Jy4sf8X5Rp/36xfahFE9tHCAGvvKilDGfb2eToAow5lJLxaf8caEj/3t2PZ94WhGOq3J2Zd+Ajz5cjhT/d7WrBzvaHXts5YC/3K9/nYFaQ8842B9Uzn4Zhjj6y7QRH0yH15AEiJVWM/2YuDAGszqvnByZzSGLe5pH7hg2/bFgUG7xXQGcnRrmVmRdWUoQ0mfybRhpk253sssxhX51SCp4uqerhovwBA8BgEc8lw8tm77+7bDmwpjL8qLu5vvXZHYJ9cpzNNWa1KlwaOdFLmwAHRdF1hhwitBaB4NLgBqyFEPEEFwJbwB7wUe1zv3P4m+/Wum4pzbao9tsCTpODmAPexcYqAEYmVbTNGacPzzymEAuy+ET3rFJQmNS92SBOHV4A2cwiM0XYABcHGyPL/59rae7FTYoxvrcneVzuXJBKAOVRg0WVuTkTMvigyjfz+mB1jc0+rCaS/yWacXqqPLqtsaPO8xRLf1HoMeGIRT1zV4/R6y7Ohfh407vzwV590We2RjA1sP1JEldeRJA7lMUckMps7xYRDj7WkBrKhRuvn1joTfi+IfrejOqh7zOVUb4Ynr6iLgQGgKLAY34J26MRXoHfrh8N+/+SvsHljflhNup23dn+HLzx1EljYEYOYa8ElD1nlCiJmBs1YWg5qpUputBAxcdlrzURUAK90XopH2KjS6rKhNE4WoTlzWGSyLfXRnOPQzDhrEAST49osfwd7B6e1kGM/u/NkBbOkfRCOpKcC0gYbAa8CnDeRprjDp1ok2GkqIGjfpuixhYmvqUO1c+CmNd6Y6UZ64rKpPs67GPoILyjuERBQo+3yCnYOv474Xr8dAw7ptj7Ddt74P33npLdTSIdSTITSSuixZWkfD1dFAAznhpTm8gCREdW+diaZufNbS4SV8E8A5C29DPenFEJwshEeIBKNxz0qXonwhNGCgiIspBpFg0Kd4rf8FfGHDhzHQ4KDVkbMNbx3CXz+3FfV0CFk6hEZaQ1ZhHKyJGnNToqhSUDYsLlpslBt3CDHHZauG16RNAJO0Fz2LblPXZeII8MxlQ903aGpT9yZsQlPIhDeEiqz/r/9lfPr5P8KuwW1HhOD3t7yJyx7fiCwdRFah+hRa3akKGQPFjVONiYTok0xAhuTC18zYJy6g+44DkDZ/4W3IKkdZ4iAcdd0iFkbuLNAI0CcYRCprwhzyKWqcNeIr2Da4C59Z/3E89eZPpxXiV17chI+sWYc9jX5kaU3gcR1iYB7cOGRk1wAIT7JzVi4yAzfD9WeNfGvbiDfa7Hjzm1j36p9ZLag1Yc07WRNoDU6WoZzrRJYhAVjRBVx3YNBXMYRO2eb6koWX45PLP4ZjZ0zds6429x/EJ577Odbs2o/EdwB5RdYuT5FwO68g9dyn24lPdclTOJ8g9brmPl0nWDKngp/cPPLw7ai3eq194SLs3L/G4LG0ISwFWQCU7QQ1c1uqbojQBGIHar6KQXRgyHei5jtl34LO4/Dny2/Elce8v62K7KsP4a5Xfo2vvvwy9g7x1owKnIDrEFAuryLxVQVp8AiSrxWaQlSgvMO0hPjFD3TjQ6d0jHi8owLsH9qEH2w4E/2NviZ4BElwCpTqS0uAvoIaCLAq8IL6agXEDtRRlWVR52Kc07sKnznhKiydMW/SMJ/aswlffe2XWPPGTvTRPfIOeFGeLgTnBBwXKq5aKs8UyP0pCFChqfoU5AeOn4F7Lusd9fjGfGrHxh13Yu3m26VFosCctU7UbTmpvOa5rfFO11UDpgDrdF/fIftqBOiraKCCBqpoeJ3ddUrXcqw+6mScd9TJAnPpzHnoqdi9wpFtGdyDDfu3YvOhPjy15zd4es8W9NUy5ITlO+DzTl1MeV7gdQCZujFEYVRicOHUFMjXhKeK1G114WduOgZL5uhMrJFs3MeePLXpdvzvjjulrKmLu+qMfCYMvq6L21ZkrfC4VmDqutyn64ZAVHicW50ZQELUCstmUNmjBFSZiYDT+45TvfudY2F5Fd5XbU14VB4BElQV8J0CVbZFfdynClQlWkwkqMJ1zb0N4O1nzcXt74kaviPYuI89OWfJ59A7+90Gq3RdhZei7lM0uBZVVWS+NBduCyRZcwiewHRykk4G0nX5oDvpBpFDDL11WwbfxJbBN6Jpa2HqmT1OhZ1u7EmRNXspGwCzKQthNtWkHNGShCUL9zPbch8zqxTPso4X3XfOsR3jwqONC7Cz0osrTnwYszqWWyamClV9Ck4XuiPXCkxfc1GlBZg6r1rgCUyFFrqNWsc/VJPxXFPtESE0Ti1hd7+sk/Ca6wCTM1sVGqFqXRcXyVGpEsoWK56PnZPgny+a2HO1xgVI6+1chptP/TG6O48XeHRhVVuAVymAifIc4xuhVUo39VShTAaJpqKVLht3X2q/h8zKK+Cq2fhIGOySfjzrI3cEZs+J4XZCFdo+UZ/WearIoEZVnjTbDGL3DI9HLluG47r5RKTxbUIAaUd1LsOtpz6Bns7lheuK4sRd6caEpcA0tpn6bK3wdOENds3PqNShUoFmjznRp68FbNF4mHV46qQmG3QoHmahCkzMralMcV/pWTFlJta+5VpcXZXJ9gdhfuXC47C0e+SSZVIxMLa5nctw+6n/id7O5Wj4REAJvOCqzmAWrqvAMr7X4NF1qcLgumEiJIGJ4mTqnD4rJowMCkfrcteZYbxnL0DVKSYKtIRCkLpfVUhXD+OJQYUCN6jQZbj7guW4dNnoJcthA6TNm7EUf7PqMcydsdyUFylNgGnSCImDStTEoU+a1NmeZaJQM2DFsGVLr0dogkZN0TDFjmBUgQpPYqJBK5KLJRhniSQojyokuJ4Oh8c/uAo3vGNicS+2CbtwbPM6j8MXz/gR/vDYm9VlmYELNertX1xit5UpuPIMwaA+my5sMEV/LaPlIRaqdw+fblIOuDLmaXQtVChua0mEcHmLrkzHM7c29S3t6sCPLjkDFywau1wZzcatA8ezh7fdj29svhd764ekvmOhHGo+ljYKV127ue5rntM8lilISyg2uV3rQT7ch/OjWBeyRtTaEEV9GOpErQF1P9e6XDh/Ee5775lYPnvmeKc5dQBpOwe34/MvfR4/27u+aKoRmtaDLKCDIlMwG5eTxkd6vPFwK7JxeBKmlEF6v4qXh5wZRILKuR2DC1BD8V1Bb2UmPvuu0/CplSsnDS7YYSswtu/tfBx3b7ofmw/tEZDq1lYDWmYOrY5QA8bFc+Gy8tfmorqEqM8ZkKdkigKpPC6mMIEZgTSYCrmKC+YtwX1nr8byWe2ZHN9WgLQDjYP45tZH8cCOn2LToT0FQK0D9bHE5e0IzQpsehqc1YHBykkn9kQ4fpe4swIsXTmApPLK7fPnLsNnT3oPLpjf3jvp2w4w2NbB3fifvRvxj5sexOZDbwlAZuay+dbc7i1cwjJyK0w1fQSo/k1bM0GFBJgbSMa63OLe6rkr8LcrV4vypsKmDGBsj7/xc3xnx1p8/41fqus6p0+qG8WKJ51HNjwO0qxzocmNK+ipdOPW5edj9dzjccHRy6aC29TEwPFsX2MAa/texA92/wJP972E1w/tGaX9aw9dHGaajSU+Wlua7ttbmY1Tu5Zh9VErcf7cd+L8uSvGO5S22bQocDRjb8uGA1uw/sAW/PrgFgHMfX2NAeyrc6S5TCS91dnoSWdhTnUWTutaijkVrpdh1ZylWDpj7oj9h9Nh/w99emPM2ANPdwAAAABJRU5ErkJggg==';
+const APPLE_LOGO='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMzFweCIgaGVpZ2h0PSI0NHB4IiB2aWV3Qm94PSIwIDAgMzEgNDQiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDYxICg4OTU4MSkgLSBodHRwczovL3NrZXRjaC5jb20gLS0+CiAgICA8dGl0bGU+TGVmdCBXaGl0ZSBMb2dvIE1lZGl1bTwvdGl0bGU+CiAgICA8ZGVzYz5DcmVhdGVkIHdpdGggU2tldGNoLjwvZGVzYz4KICAgIDxnIGlkPSJMZWZ0LVdoaXRlLUxvZ28tTWVkaXVtIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiBmaWxsPSIjMDAwMDAwIiB4PSIwIiB5PSIwIiB3aWR0aD0iMzEiIGhlaWdodD0iNDQiPjwvcmVjdD4KICAgICAgICA8cGF0aCBkPSJNMTUuNzA5OTQ5MSwxNC44ODQ2MTU0IEMxNi41Njc1NDYxLDE0Ljg4NDYxNTQgMTcuNjQyNTYyLDE0LjMwNDgzMTUgMTguMjgyNzQsMTMuNTMxNzg2NCBDMTguODYyNTIzOCwxMi44MzEyMTQyIDE5LjI4NTI4MjksMTEuODUyODI5IDE5LjI4NTI4MjksMTAuODc0NDQzNyBDMTkuMjg1MjgyOSwxMC43NDE1NzY2IDE5LjI3MzIwNDEsMTAuNjA4NzA5NSAxOS4yNDkwNDY0LDEwLjUgQzE4LjI5NDgxODgsMTAuNTM2MjM2NSAxNy4xNDczMjk5LDExLjE0MDE3OCAxNi40NTg4MzY2LDExLjk0OTQ1OTYgQzE1LjkxNTI4OTMsMTIuNTY1NDggMTUuNDIwMDU3MiwxMy41MzE3ODY0IDE1LjQyMDA1NzIsMTQuNTIyMjUwNSBDMTUuNDIwMDU3MiwxNC42NjcxOTY0IDE1LjQ0NDIxNDksMTQuODEyMTQyNCAxNS40NTYyOTM3LDE0Ljg2MDQ1NzcgQzE1LjUxNjY4NzksMTQuODcyNTM2NiAxNS42MTMzMTg1LDE0Ljg4NDYxNTQgMTUuNzA5OTQ5MSwxNC44ODQ2MTU0IFogTTEyLjY5MDI0MTYsMjkuNSBDMTMuODYxODg4MSwyOS41IDE0LjM4MTI3NzgsMjguNzE0ODc2IDE1Ljg0MjgxNjMsMjguNzE0ODc2IEMxNy4zMjg1MTI0LDI4LjcxNDg3NiAxNy42NTQ2NDA4LDI5LjQ3NTg0MjMgMTguOTU5MTU0NSwyOS40NzU4NDIzIEMyMC4yMzk1MTA1LDI5LjQ3NTg0MjMgMjEuMDk3MTA3NCwyOC4yOTIxMTcgMjEuOTA2Mzg5MSwyNy4xMzI1NDkzIEMyMi44MTIzMDEzLDI1LjgwMzg3NzkgMjMuMTg2NzQ1MSwyNC40OTkzNjQzIDIzLjIxMDkwMjcsMjQuNDM4OTcwMSBDMjMuMTI2MzUwOSwyNC40MTQ4MTI1IDIwLjY3NDM0ODQsMjMuNDEyMjY5NSAyMC42NzQzNDg0LDIwLjU5NzkwMjEgQzIwLjY3NDM0ODQsMTguMTU3OTc4NCAyMi42MDY5NjEyLDE3LjA1ODgwNDggMjIuNzE1NjcwNywxNi45NzQyNTMgQzIxLjQzNTMxNDcsMTUuMTM4MjcwOCAxOS40OTA2MjMsMTUuMDg5OTU1NSAxOC45NTkxNTQ1LDE1LjA4OTk1NTUgQzE3LjUyMTc3MzcsMTUuMDg5OTU1NSAxNi4zNTAxMjcxLDE1Ljk1OTYzMTMgMTUuNjEzMzE4NSwxNS45NTk2MzEzIEMxNC44MTYxMTU3LDE1Ljk1OTYzMTMgMTMuNzY1MjU3NSwxNS4xMzgyNzA4IDEyLjUyMTEzOCwxNS4xMzgyNzA4IEMxMC4xNTM2ODcyLDE1LjEzODI3MDggNy43NSwxNy4wOTUwNDEzIDcuNzUsMjAuNzkxMTYzNCBDNy43NSwyMy4wODYxNDExIDguNjQzODMzNDQsMjUuNTEzOTg2IDkuNzQzMDA2OTksMjcuMDg0MjMzOSBDMTAuNjg1MTU1OCwyOC40MTI5MDUzIDExLjUwNjUxNjIsMjkuNSAxMi42OTAyNDE2LDI5LjUgWiIgaWQ9Iu+jvyIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJub256ZXJvIj48L3BhdGg+CiAgICA8L2c+Cjwvc3ZnPg==';
+const G=$('#gate');G.logo=G.querySelector('.logo').outerHTML;
+const VET='FurBaby Care helps you keep records and reminders. It does not diagnose, treat or recommend doses. Always follow your veterinarian, and contact a vet right away if your pet seems unwell.';
+const sect=(h,p)=>'<h3>'+h+'</h3><p>'+p+'</p>';
+const PAGES={
+privacy:['Privacy policy','<p class="mut">Draft for the preview · December 29, 2026</p>'+
+sect('What the app keeps','Pet details, including any vet phone, microchip number and emergency contact you add, vaccine, medicine, vitamin and vet visit records, doses you mark, gallery photos and captions, care routines, supplies, expenses, and the photos and files you add.')+
+sect('Where it is kept','In this preview, records are saved privately under your Claude account, or only on this device when no account storage is available. Photos and files are kept in the app\'s storage, which anyone you give access to the app may be able to reach.')+
+sect('Camera and files','The app gets a photo or file only when you take or choose one.')+
+sect('Sharing','The app has no ads or analytics and does not sell your data. If you use Find help nearby, the app asks for your location. An approximate location is sent to the Overpass service to find places, and map images come from OpenStreetMap. Directions send your location to OpenStreetMap when you tap them. Your location is not saved. It loads fonts from Google Fonts and a PDF viewer from cdnjs, so those services receive normal connection details such as your IP address.')+
+sect('Your choices','You can edit or delete any record, download a backup, or use Delete account in Settings. Backups and saved copies already on your device stay there until you remove them.')+
+sect('Contact','[Developer name] · [support email]')],
+terms:['Terms of use','<p class="mut">Draft for the preview · December 29, 2026</p>'+
+sect('Use of the app','FurBaby Care is for keeping your own pets\' health records and reminders. Add only information and files you have the right to use.')+
+sect('Not veterinary advice',VET)+
+sect('Reminders','Alerts can be missed, for example when the app is closed or your phone settings block them. Do not rely on them alone for important medicine.')+
+sect('Your records','Check that what you enter is correct and keep your own copy of important documents.')+
+sect('Contact','[Developer name] · [support email]')],
+support:['Help and support',sect('How do I add a pet?','Tap the + button at the bottom.')+
+sect('Why did I miss an alert?','In-app alerts show only while the app is open. Open the app to check the bell and the Needs attention badges.')+
+sect('How do I fix a record?','Open Health, tap the record, then save or delete it.')+
+sect('Pet emergency','Contact your vet or an emergency clinic. Do not wait for a reply from app support.')+
+sect('Contact us','[support email]')]};
+function info(k){const d=$('#dlg');
+if(k!='delete'){d.innerHTML='<h2 style="margin-top:0">'+PAGES[k][0]+'</h2>'+PAGES[k][1]+'<button data-close>Close</button>';d.showModal();d.scrollTop=0;return}
+d.innerHTML='<h2 style="margin-top:0">Delete account?</h2><p>This permanently removes <b>'+pets.length+' pet'+(pets.length==1?'':'s')+'</b> with all records, photos and attachments. It cannot be undone. Download a backup first if you want a copy of your records.</p><label>Type DELETE to confirm<input id="sure" autocomplete="off"></label><p class="warn" id="derr" role="alert"></p><div class="row"><button class="p" id="wipe" disabled>Delete everything</button><button data-close>Cancel</button></div>';d.showModal();
+$('#sure').oninput=e=>$('#wipe').disabled=e.target.value.trim()!='DELETE';$('#wipe').onclick=wipe}
+async function wipe(){const b=$('#wipe'),d=$('#dlg'),no=d.querySelector('[data-close]');b.disabled=no.disabled=true;b.textContent='Deleting…';d.oncancel=e=>e.preventDefault();
+try{for(const p of [...pets]){for(const x of filesOf(p))if(!x.data){if(!assets)throw 0;await assets.delete(x.id)}if(col)await col.doc(p.id).delete()}
+pets=[];cur=null;seen.clear();try{localStorage.removeItem(KEY)}catch(e){}remember(false);try{localStorage.removeItem('furbaby-area')}catch(e){}d.oncancel=null;d.close();tab='list';render();gate('up')}
+catch(e){d.oncancel=null;no.disabled=false;b.disabled=false;b.textContent='Try again';$('#derr').textContent='Not everything could be deleted. Check your connection and try again.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b&&(ready||b.dataset.info!='delete'))info(b.dataset.info)});
+const remember=on=>{try{on?localStorage.setItem('furbaby-in','1'):localStorage.removeItem('furbaby-in')}catch(e){}};
+const lock=on=>{for(const el of document.querySelectorAll('main,nav,#toast'))el.inert=on};
+function gate(mode){const up=mode=='up';G.hidden=false;lock(true);$('#toast').hidden=true;
+G.innerHTML='<div>'+G.logo+'<h1>'+(up?'Join the pack':'Welcome back')+'</h1><p>'+(up?'Create your furparent account and keep every vaccine, vitamin and vet visit in one place.':'Sign in to check on your furbabies.')+'</p>'+
+'<button class="sso apple" data-sso><img alt="" src="'+APPLE_LOGO+'"><span>'+(up?'Sign up':'Sign in')+' with Apple</span></button><button class="sso google" data-sso><img alt="" width="20" height="20" src="'+GOOGLE_G+'"><span>'+(up?'Sign up':'Sign in')+' with Google</span></button>'+
+'<p class="mut">Preview only: Google and Apple are not connected yet. Tapping a button opens the app without signing in to either.</p>'+
+'<p class="mut">Read our <button class="link" data-info="terms">Terms</button> and <button class="link" data-info="privacy">Privacy policy</button></p>'+
+'<p>'+(up?'Already a furparent?':'New furparent?')+' <button class="link" data-mode="'+(up?'in':'up')+'">'+(up?'Sign in':'Sign up')+'</button></p><div class="paws" style="animation:none">🐾🐾🐾</div></div>'}
+G.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.info)return;if(b.dataset.mode)gate(b.dataset.mode);else{remember(true);G.hidden=true;lock(false);tab='list';seen.clear();render()}};
+lock(true);
+setTimeout(()=>{let inside=false;try{inside=!!localStorage.getItem('furbaby-in')}catch(e){}if(inside){G.hidden=true;lock(false)}else gate('in')},1800);
+setInterval(()=>{if(ready&&tab=='today'&&!$('#dlg').open)render();else notify()},15000);
+</script></body></html>
